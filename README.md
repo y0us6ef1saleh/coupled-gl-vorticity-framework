@@ -16,7 +16,7 @@ The model: a Landau-type amplitude equation whose saturation coefficient depends
 | `paper_code/` | Python/shell scripts behind every number in the paper (run from inside the folder; `README` in `docs/PAPER_PACKAGE_README.md`). `dyn.py` reproduces the 2D closed-system check of Section 2. |
 | `boundary_layer_solver/` | `blsolver` package (linear stability, LST/LPSE/NPSE experiments, Görtler and crossflow tools), the engineer-facing `tool/wingblade.py` with examples and reference outputs, tests, and `results/RESULTS.md` (the full log of verified and failed tests, numbered sections). |
 | `app.py`, `app_logic.py` | Streamlit interface and its Streamlit-free logic. |
-| `docs/reports/` | The two earlier reports (Arabic mathematical/physical documentation; English numerical verification report). |
+| `docs/reports/` | The English numerical verification report. |
 
 ## Status: what is established and what is not
 

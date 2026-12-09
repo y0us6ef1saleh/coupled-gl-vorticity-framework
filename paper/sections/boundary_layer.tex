@@ -1,0 +1,34 @@
+\section{The boundary-layer solver and transition tool}
+\label{sec:bl}
+
+Sections~\ref{sec:ref}--\ref{sec:kernel} concern plane Poiseuille flow. The same velocity--vorticity Galerkin formulation was carried over to boundary layers and packaged as a Python solver (\texttt{blsolver}, NumPy/SciPy only) with a command-line tool for airfoils and blades. This section states what the code contains, which checks it passed, and where it was compared with published data. Every number below is taken from the repository log (\texttt{boundary\_layer\_solver/results/RESULTS.md}, section numbers in brackets); nothing in it is a claim about Navier--Stokes regularity.
+
+\subsection{Components}
+\begin{itemize}
+\item \emph{Parallel temporal solver.} Linear (Orr--Sommerfeld/Squire) and nonlinear Galerkin runs for the Blasius profile, the Falkner--Skan family and tabulated profiles, with the growth-rate budget of Section~\ref{sec:budget}. It is temporal and parallel; it has no curvature, rotation or compressibility.
+\item \emph{Spatial linear theory and $e^N$.} Exact spatial eigenvalue, Gaster transformation and the envelope $N=\max_f\int(-\alpha_i)\,\dd x$ on a boundary layer computed by a panel method plus a direct boundary-layer march.
+\item \emph{Three-dimensional LST/PSE for swept wings.} \texttt{lst3d}, a linear PSE (\texttt{cf\_pse}) and a nonlinear PSE for stationary crossflow vortices (\texttt{cf\_npse}) with harmonics and mean-flow distortion.
+\item \emph{G\"ortler solvers.} A parallel eigenproblem with wall curvature and frame rotation, a non-parallel marching code, and the Landau-coefficient/C2 computation of Section~\ref{sec:2d}.
+\item \emph{Tool \texttt{wingblade}.} A JSON case file (coordinates or NACA code, $\alpha$, $\Re_c$, $N_{\rm crit}$) is turned into a transition location $x/c$ and $s/c$, with a report; a Streamlit interface wraps it.
+\end{itemize}
+
+\subsection{Checks that passed}
+\begin{itemize}
+\item Blasius critical Reynolds number $519.07$; Squire identity; the channel code reproduced to $3\times10^{-7}$ [README].
+\item 3-D LST against the Falkner--Skan--Cooke table of arXiv:1807.05468: $|\Delta\alpha|\le1.5\times10^{-4}$ [21.1].
+\item G\"ortler operator against two exact analogues: narrow-gap Taylor--Couette ($Ta_c=3389.90$ vs.\ $3390$) and Coriolis-only plane Couette against Rayleigh--B\'enard ($1707.7618$ vs.\ $1707.762$) [21.3]. The primitive-variable marching operator reproduces the neutral $G^2$ of the independent $(u,v)$ solver to five digits [22.2].
+\item Linear crossflow PSE with frozen base against independent LST: eigenvalue difference $8.4\times10^{-9}$ [43.2]. NPSE: the linear limit reproduces the PSE, the quadratic quantities scale as $A_0^2$ exactly, and $K=4$ vs.\ $6$ gives the same transition point [44.1, 45.3].
+\item Full validation script: 11/11 tests; tool self-test: all pass [48].
+\end{itemize}
+
+\subsection{Comparison with published results}
+\paragraph{NACA 0012, $\alpha=0$, $N_{\rm crit}=8.14$.} Against the LST values of Halila, Fidkowski and Martins (2019) the upper-surface transition location differs by $+0.6$, $+0.5$, $-1.6$, $-0.1$, $0.0\%$ at $\Re_c=1,3,5,8,15\times10^6$ (resolution `nominal'; `fast' is within about $3\%$) [32]. This compares two computations, not an experiment, with the same pressure distribution quality in both.
+
+\paragraph{Swept wing, ASU NLF(2)-0415, $\alpha=-4^\circ$, $45^\circ$ sweep.} Using real coordinates and a liner pressure distribution built from digitised published curves ($\pm0.05$ in $C_p$), the stationary-crossflow $N$ is of the right order but not matched: $N=11$ or $19$ at $\Re_c=3.81\times10^6$ depending on the Reynolds-number convention, against $15$ published; the model's $N(-4^\circ)/N(0^\circ)$ is $4.7$--$5.5$ against $3.4$ [40]. For transition location at six $\Re_c$ neither convention reproduces Table~2 of the experiment: convention A is $+33$--$50\%$ late at the highest $\Re_c$, convention B $20$--$50\%$ early [41]. The accumulated $N$ at the measured transition point \emph{falls} by about $2$ as $\Re_c$ increases, so a constant critical $N$ is not supported by this calculation [42.2].
+
+\paragraph{Pre-registered nonlinear test: failed.} The full crossflow NPSE, with one fitted initial amplitude and a fixed wavelength, does not give a transition location at all at the registered threshold [45]. With a wavelength scan and a threshold changed after the fact ($u_{\rm rms}/U_e=0.15$), one amplitude $A_0=1.4\times10^{-3}$ fitted at $\Re_c=3.27\times10^6$ reproduces only the neighbouring point; the four lower $\Re_c$ are $15$--$35\%$ too early, and the model trend ($0.55\to0.30$) is weaker than the measured one ($0.78\to0.30$) [47]. The test is therefore recorded as FAIL. No closure approximating this NPSE can be expected to do better, and the closure C2 has not been built for crossflow; whether any of the untested causes (receptivity scaling with $\Re_c$, wavelengths above $0.008$, mean pressure variation, the $C_p$ input) closes the gap is open.
+
+\paragraph{G\"ortler.} The parallel neutral curve agrees with A.\,M.\,O.\ Smith (1955) in the minimum ($0.328$ vs.\ $0.32$) but differs by $+28\%$ to $-9\%$ at other wavenumbers, with an ambiguous mapping of his length scale [22.3]. In growing boundary layers the marched growth depends strongly on the initial condition (a factor $13$ in amplitude between two initial conditions at weak supercriticality), so the local $e^N$ integral is unreliable there; at strong supercriticality the local estimate reproduces the non-parallel march to $0.7$--$2\%$ on the blade example [22.4, 33].
+
+\subsection{Limits}
+The parallel solver is temporal; the only nonlinear boundary-layer solver in space is the crossflow NPSE, and it has not been compared with an independent non-parallel computation (the PSE is $9$--$11\%$ above the local-LST integral in one case; which is closer to the truth is not established) [43.3]. Incompressible flow, no free-stream turbulence or roughness receptivity, panel-method pressure distributions, and laminar separation ends the integration range. A harmonic-frequency sign error in the earlier budget code was found and corrected (the direct nonlinear share in the channel changed from $2.0\%$ to $3.8\%$; in boundary layers it is much smaller near the peak); logs produced before the correction are kept under \texttt{results/superseded/} and marked.
