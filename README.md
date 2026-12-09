@@ -19,10 +19,11 @@ The model: a Landau-type amplitude equation whose saturation coefficient depends
 
 Established (with independent checks, see the paper and `RESULTS.md`):
 - A converged Galerkin reference for the oblique pair in plane Poiseuille flow (agreement window of two truncations reported with every comparison), reduced closures with measured validity ranges in angle and initial amplitude, and a growth-rate budget (linear base-flow part plus direct nonlinear part).
-- The closed 2D system `dU₀/dt = (1−U₀)/Re − κ(R)a²`, `da/dt = U₀ s(R) a` agrees with a direct 2D spectral solution at saturation to 0.3–0.9 % in the mean flow and about 2 % in the amplitude (Re = 2.2 and 2.5, one resolution).
+- The closed 2D mean-flow–amplitude system and its expansion about threshold, β₀ = σ′κR_c², η = 2σ′κ²R_c³ (paper Section 2, Table 1; `paper_code/closed2d_table.py`). The coefficients were recomputed independently from the linear eigenproblem for k = 0.3–0.8 and match the table; the closed system `dU₀/dt = (1−U₀)/Re − κ(R)a²`, `da/dt = U₀ s(R) a` agrees with a direct 2D spectral solution at saturation to 0.3–0.9 % in the mean flow and about 2 % in the amplitude (Re = 2.2 and 2.5, one resolution).
 - The boundary-layer tool reproduces published LST transition locations for NACA 0012 at α = 0 (x/c 0.3511 at N = 8.14 against 0.349, Halila et al.), and its self-test passes.
 
 Not established:
+- The closure term in 3D (`⟨u′×ω′⟩ = |A|²K[φ]`) has not been computed; the spatial Ginzburg–Landau terms and TS waves in boundary layers are untested.
 - Whether the vorticity-dependent closure improves prediction in the oblique-wave problem: the paper's budget tests show which terms control growth and where a scalar closure is insufficient; it is not a validation of the closure.
 - The tool's swept-wing crossflow results are **not validated** against a published benchmark. A nonlinear PSE with one amplitude constant and a wavelength scan did **not** reproduce the ASU NLF(2)-0415 transition-location trend (`RESULTS.md` §45, §47: 1 of 5 predictions within 10 %). The closure C2 has not been built for crossflow.
 - No claim is made about Navier–Stokes regularity.
@@ -31,7 +32,7 @@ Not established:
 
 ```
 cd boundary_layer_solver
-python3 tests/validate.py --quick          # ~1.5 min
+python3 tests/validate.py --quick          # ~3 min, 11 tests (11/11 passed from this copy)
 python3 tool/wingblade.py selftest         # full self-test
 python3 tool/wingblade.py run tool/examples/wing_from_coordinates.json --out out
 ```

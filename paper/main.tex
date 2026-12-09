@@ -63,17 +63,51 @@ that is, the wave acts on the mean flow only through the average of $v'\omega'$ 
 \end{equation}
 where $s(R)$ is the real part of the leading eigenvalue on the unit flow at Reynolds number $R$, and $\kappa(R)=2\,\mathrm{Im}\,c_1$ with $c_1$ the $e^{\ii y}$ coefficient of $\langle v'\omega'\rangle$ evaluated for the unit-amplitude eigenfunction (both are computed numerically from the same linear operator, no fitting). Equation \eqref{eq:2d-closed} contains no free parameter: the effect of the wave on the mean flow is the phase average of $v'\omega'$ evaluated with the linear eigenfunction, and the dependence of the growth rate on the wave only enters through $U_0$.
 
-\paragraph{Closed form at saturation.} A steady state requires $s(R)=0$, i.e.\ $R=R_c$ with $R_c=2.048901$ the critical Reynolds number at $k=1/2$, so that
+\paragraph{Expansion about the threshold: $\beta_0$ and $\eta$ without free parameters.} Let $\sigma'=\dd s/\dd\Rey$ at $R_c$. Eliminating $U_0$ (it relaxes at rate $1/\Rey$, while $s\to0$ at threshold) gives
 \begin{equation}
-U_0^{\mathrm{sat}}=\frac{R_c}{\Rey},\qquad
-a_{\mathrm{sat}}^2=\frac{\Rey-R_c}{\kappa(R_c)\,\Rey^2},\qquad \kappa(R_c)=0.2494 .
+\frac{\dd a}{\dd t}=\sigma'(\Rey-R_c)\,a-\beta_0\,a^3-\eta\,a^5+O(a^7),\qquad
+\beta_0=\sigma'\kappa R_c^{2},\quad \eta=2\,\sigma'\kappa^{2}R_c^{3},\quad \frac{\eta}{\beta_0}=2\kappa R_c ,
+\label{eq:2d-landau}
+\end{equation}
+so that $\betaeff(a^2)=\beta_0+\eta\,a^2=\beta_0\,(1+2\kappa R_c\,a^2)$. Both coefficients are fixed by the linear eigenproblem through $\kappa$ and $\sigma'$. The earlier form $\betaeff=\beta_0+\betaVS\langle\omega'^2\rangle$ is recovered by $\betaVS=\eta/E_1$ with $\langle\omega'^2\rangle=E_1a^2$; here $\betaVS$ is derived and varies with $k$, whereas $\kappa$ is nearly constant (Table~\ref{tab:2d}).
+
+\paragraph{Closed form at saturation.} A steady state requires $s(R)=0$, i.e.\ $R=R_c$, so that
+\begin{equation}
+U_0^{*}=\frac{R_c}{\Rey},\qquad
+a_{*}^2=\frac{\Rey-R_c}{\kappa(R_c)\,\Rey^2},\qquad a_{*,\max}^2=\frac1{4\kappa R_c}\ \ \text{at}\ \ \Rey=2R_c .
 \label{eq:2d-sat}
 \end{equation}
-The mean flow is reduced exactly to marginal stability, and the saturated amplitude is set by the wave force at $R_c$. Near threshold, $U_0\approx1-\Rey\,\kappa\,a^2$ is slaved to the wave (relaxation rate $1/\Rey$ against growth rate $s\to0$), and \eqref{eq:2d-closed} reduces to a Landau equation $\dd a/\dd t=s(\Rey)\,a-\beta_0\,a^3$ with $\beta_0=\Rey^2\,\kappa\,s'(\Rey)$ for the mean-flow part of the saturation; this expression omits the contribution of the second harmonic and is therefore not the full Landau coefficient.
+The mean flow is reduced to marginal stability and the amplitude is set by the wave force at $R_c$. The amplitude has a maximum at $\Rey=2R_c$ and then decreases, which a cubic--quintic form with two positive coefficients cannot give. At $k=1/2$ ($R_c=2.049$, $\kappa=0.2494$) the maximum is $a\approx0.70$ at $\Rey\approx4.10$.
 
 \paragraph{Check against the full two-dimensional equations.} Equation \eqref{eq:2d-closed} was integrated for $\Rey=2.2$ from $a_0=10^{-3}$ and compared with a direct spectral solution of the two-dimensional Navier--Stokes equations (harmonics $|n|\le4$ in $x$, $|q|\le24$ in $y$, fourth-order Runge--Kutta, $\dd t=0.01$). The mean-flow amplitude $U_0$ and the wave amplitude $a$ are respectively $0.9741$, $0.2216$ (closed system) and $0.9734$, $0.2243$ (full equations) at $t=400$, and at saturation $U_0=0.9313$, $a=0.3538$ (closed system, \eqref{eq:2d-sat}) against $0.9282$, $0.3619$ (full equations); the differences are $0.3\%$ in $U_0$ and $2.2\%$ in $a$. At $\Rey=2.5$ ($\dd t=0.005$) the saturated values are $U_0=0.8196$, $a=0.5379$ (closed system) against $0.8126$, $0.5492$ (full equations), i.e.\ $0.9\%$ and $2.1\%$. Two Reynolds numbers ($\Rey/R_c=1.07$ and $1.22$) and one resolution were tested; the reduction was not tested at larger $\Rey/R_c$, nor against a higher resolution, and it contains one wave harmonic and one mean-flow harmonic only, and the residual difference is not attributed to a specific neglected term.
 
-\paragraph{Relation to the rest of the paper.} Equation \eqref{eq:2d-closed} is the case in which the wave force can be taken from the exact linear eigenfunction. For the oblique pair in a channel the same decomposition applies, but the wave force then feeds a spanwise-dependent streak and the growth rate depends on the distortion through a response functional; Sections~\ref{sec:budget}--\ref{sec:kernel} measure that dependence for the oblique pair, as the test of whether a scalar closure such as $\betaeff=\beta_0+\betaVS|\omega|^2$ can describe it.
+\begin{table}[t]
+\centering\small
+\caption{Closed-form coefficients of \eqref{eq:2d-landau}, from $\kappa(R_c)$ and $\sigma'$ computed from the linear eigenproblem (\code{closed2d\_table.py}), against the weakly nonlinear coefficients of the full spectral solution ($R_2$, $R_4$ defined by $\Rey-R_c=R_2a^2+R_4a^4$, so that $\beta_0=\sigma'R_2$, $\eta=\sigma'R_4$).}
+\label{tab:2d}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$k$ & $R_c$ & $\kappa$ & $R_2=\kappa R_c^2$ & $R_4=2\kappa^2R_c^3$ & $R_2$ (full) & $R_4$ (full) & $\sigma'$ \\
+\midrule
+0.3 & 1.617 & 0.2443 & 0.639 & 0.504 & 0.500 & 0.244 & 0.0636 \\
+0.4 & 1.792 & 0.2482 & 0.798 & 0.710 & 0.704 & 0.481 & 0.0873 \\
+0.5 & 2.049 & 0.2494 & 1.047 & 1.070 & 0.997 & 0.891 & 0.0987 \\
+0.6 & 2.426 & 0.2447 & 1.440 & 1.709 & 1.436 & 1.614 & 0.0955 \\
+0.7 & 3.012 & 0.2297 & 2.083 & 2.881 & 2.133 & 2.934 & 0.0792 \\
+0.8 & 4.058 & 0.1979 & 3.259 & 5.234 & 3.364 & 5.515 & 0.0528 \\
+\bottomrule
+\end{tabular}
+\end{table}
+At $k=1/2$ the closed formulas give $\beta_0=0.103$, $\eta=0.106$; the full weakly nonlinear solution gives $\beta_0=\sigma'R_2=0.098$, $\eta=\sigma'R_4=0.088$. $\kappa$ stays between $0.20$ and $0.25$ over $k=0.3$--$0.8$ while $R_2$ and $R_4$ grow several-fold. The closed values exceed the full ones for $R_2$ by $28$, $13$ and $5\,\%$ and for $R_4$ by $107$, $48$ and $20\,\%$ at $k=0.3$, $0.4$, $0.5$ (the second harmonic is not in the closed system), and agree to within $3.1\,\%$ in $R_2$ and $5.9\,\%$ in $R_4$ at $k=0.6$--$0.8$; the table is a comparison of coefficients, not a claim that the closed system reproduces the full solution at all $k$.
+
+\paragraph{The three-dimensional form (not tested).} In three dimensions the closure term is the same quantity in full vector form. The $x$-averaged vorticity equation is exact,
+\begin{equation}
+\partial_t\bar{\boldsymbol\Omega}+(\bar{\mathbf U}\!\cdot\!\nabla)\bar{\boldsymbol\Omega}-(\bar{\boldsymbol\Omega}\!\cdot\!\nabla)\bar{\mathbf U}=\nu\nabla^2\bar{\boldsymbol\Omega}+\nabla\times\mathbf f+\nabla\times\langle\mathbf u'\times\boldsymbol\omega'\rangle,
+\label{eq:3d-mean}
+\end{equation}
+and the last term contains the vortex stretching, $[\nabla\times\langle\mathbf u'\times\boldsymbol\omega'\rangle]_i=\langle\omega'_j\partial_ju'_i\rangle-\partial_j\langle u'_j\omega'_i\rangle$. The proposed closure is $\langle\mathbf u'\times\boldsymbol\omega'\rangle=|A|^2\,\mathcal K[\varphi]$, with $\mathcal K$ computed from the eigenfunction as $\kappa$ is in two dimensions; stretching is then part of the closure term and needs no separate coefficient. In two dimensions the stretching vanishes and only $-\partial_y\langle v'\omega'\rangle$ remains. $\mathcal K$ has not been computed in three dimensions.
+
+\paragraph{Status.} The two-dimensional derivation is verified in Kolmogorov flow only. Verified: $\beta_0$ and $\eta$ in terms of $\kappa$ and $\sigma'$ (the closed formulas reproduce the coefficients of Table~\ref{tab:2d} from independent linear computations), the saturated amplitude against the full two-dimensional equations (above; also $2\,\%$ for $\Rey\le3.5$, $4\,\%$ at $\Rey=5$ and $14\,\%$ at $\Rey=10$ in earlier comparisons, \code{dyn.py}), and the time dependence only partly. Not tested: the closure term in three dimensions, the spatial Ginzburg--Landau terms, and complex (Tollmien--Schlichting) waves in boundary layers. This is the derivation of a closure term in one verifiable case, not a general proof of the model; Sections~\ref{sec:budget}--\ref{sec:kernel} measure the corresponding dependence for the oblique pair in a channel.
 
 \section{Relation to previous work}
 Oblique-wave transition was identified by Schmid and Henningson~\cite{SchmidHenningson1992}; streak breakdown and thresholds in channel flow were studied by Reddy \emph{et al.}~\cite{Reddy1998} through linear analysis of streaks supported by direct simulation. Waleffe~\cite{Waleffe1997} describes a self-sustaining cycle (rolls, streaks, wave instability, nonlinear regeneration of rolls) and quantifies its stages, but does not split a growth rate into base-flow and direct nonlinear parts: streak growth rates come from linearisation about the streaky flow, and feedback is assessed by comparing forcing with roll profiles. Hall and Smith~\cite{HallSmith1991} derive strongly nonlinear vortex--wave interaction equations in boundary layers, where the mean flow is entirely altered; their result is an interactive equation system, not a growth-rate budget. Herbert~\cite{Herbert1988} treats secondary instability about a saturated primary wave. Classical Landau-coefficient work~\cite{Stuart1960,Watson1960,SenVenkateswarlu1983} concerns the two-dimensional wave and is used here only as a benchmark (Table~\ref{tab:landau}).
