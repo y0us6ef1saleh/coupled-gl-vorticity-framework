@@ -1,0 +1,10 @@
+import sys,pickle,time;sys.path.insert(0,'.')
+import numpy as np, warnings;warnings.filterwarnings('ignore')
+from blsolver import npse, spatial, profiles as P, Grid
+F=1e-4;R0=758.;Rend=float(sys.argv[4]);prof=P.blasius(ymax=40);g=Grid(100,0,40,stretch=10);al=spatial.spatial_mode(g,prof,R0,F*R0,0.0)
+A0=float(sys.argv[1]);relax=float(sys.argv[2]);dx=float(sys.argv[3])
+N=npse.NPSE(R0,F=F,N=100,H=3,stretch=10.0,modes=[(h,0) for h in range(4)]);a,st=N.init_fund(al,A0)
+t=time.time();out=N.march(N.x0*(Rend/R0)**2,dx,st,a,relax=relax,maxouter=int(sys.argv[5]));amp=N.amplitudes(out);Re=R0*np.sqrt(out['x']/N.x0)
+nc=(~out['conv']).sum()
+print('A0=%g relax=%g dx=%g: A1 max %.3e at Re=%.0f end %.3e | A2 max %.2e | mean max %.2e | steps not converged %d | outer its max %d | %.0fs'%(A0,relax,dx,np.nanmax(amp[(1,0)]),Re[np.nanargmax(amp[(1,0)])],amp[(1,0)][-1],np.nanmax(amp[(2,0)]),np.nanmax(amp[(0,0)]),nc,out['its'].max(),time.time()-t),flush=True)
+pickle.dump(dict(Re=Re,alpha=out['alpha'],amp=amp,its=out['its'],conv=out['conv']),open('np5_%g_%g_%g_%g.pkl'%(A0,relax,dx,Rend),'wb'))

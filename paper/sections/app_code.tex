@@ -1,0 +1,64 @@
+\section{Code map and reproduction}
+\label{app:code}
+
+\paragraph{Environment.} Python~3 with NumPy, SciPy and Matplotlib. Mandatory environment variables: \code{TH\_DEG}$\in\{30,45,60\}$, \code{NZ} (spanwise grid: $26$ for $45^\circ$/$60^\circ$ with $m\le8$, $38$ for $30^\circ$ with $m\le12$; $50/62/86/116$ for the larger references). Optional: \code{CFG=30} (the $30^\circ$ mode set of C1), \code{GEO=1} (lag term), \code{REB}, \code{PART} (periodic saving).
+
+\begin{table}[h]
+\centering
+\caption{Script map. All scripts are in the supplied archive.}
+\small
+\begin{tabular}{@{}p{3.4cm}p{3.2cm}p{5.8cm}@{}}
+\toprule
+Script(s) & Section & Role \\
+\midrule
+\code{ts3d.py}, \code{p3d.py}, \code{pp.py} & \ref{sec:form}, \ref{sec:ref} & Galerkin solver, rectangular dealiased grid, Orr--Sommerfeld eigenproblem \\
+\code{trunc4.py} (\code{trunc3.py}) & \ref{sec:ref} & Reference with eigenvector (earlier: $\eta=0$) initial condition, periodic save \\
+\code{cmp3d.py}, \code{scan\_an*.py} & \ref{sec:closures} & Agreement windows and error tables \\
+\code{red3k.py} & \ref{sec:closures} & Closures M2, M3, M4, M5, N0, N2, M \\
+\code{slave2.py}, \code{slave\_apriori.py} & \ref{sec:closures} & Slaving diagnostics \\
+\code{c1.py}, \code{c1cmp.py}, \code{c1ap.py}, \code{c1geo.py} & \ref{sec:c1} & Closure C1 and its comparison \\
+\code{c1lam.py}, \code{c1bud.py}, \code{bparse.py}, \code{ebud3.py} & \ref{sec:budget} & Growth-rate budget \\
+\code{betabase.py}, \code{c1fit.py} & \ref{sec:budget} & Frozen-base coefficient and fits \\
+\code{c1lin.py}, \code{c1resp.py} & \ref{sec:kernel} & Perturbative kernel and its tests \\
+\code{mkfig.py}, \code{mkfig2.py} & figures & Figures~\ref{fig:c1}, \ref{fig:budget} (\code{mkfig.py}); \ref{fig:windows}--\ref{fig:variants}, \ref{fig:traj}, \ref{fig:kernel} (\code{mkfig2.py}) \\
+\code{landau2d.py} & \ref{sec:ref} & Locked-amplitude 2D Landau coefficient with the time-stepping solver (\code{FIXP=1}: constant pressure gradient) \\
+\code{dyn.py} (with \code{wnl6.py}, \code{wnl5.py}, \code{floq3d.py}) & \ref{sec:2d} & Closed system \eqref{eq:2d-closed} against the full 2D spectral solution; usage \code{python dyn.py Re T dt} (outputs \code{dyn\_Re2.2\_output.log}, \code{dyn\_Re2.5\_output.log}) \\
+\code{wnl2d.py} & \ref{sec:ref} & Independent steady (Newton) solver for the Landau coefficient \\
+\code{sens.py}, \code{sens2.py} & \ref{sec:ref} & Time-step and wall-normal resolution tests (\code{sens2.py}: $L^2$-normalised initial condition) \\
+\code{indep3d.py} & \ref{sec:ref} & Independent check of the nonlinear term (convective vs rotational form, energy transfer) \\
+\code{gen\_p3.sh}, \code{jobs\_p3.txt}, \code{conv\_p3.py}, \code{pairs\_p3.txt} & \ref{sec:budget} & Additional references (two truncations each) and their 2\% agreement window \\
+\code{jobs\_bud.txt}, \code{parse\_p3.py} & \ref{sec:budget} & Budget runs on the additional cases and the summary table (logs \code{q*.log}) \\
+\code{q*.sh}, \code{qb*.sh}, \code{qc*.sh}, \code{qr*.sh} & -- & Batch queues used for the runs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction commands.} \label{app:repro}
+\begin{verbatim}
+NZ=26 TH_DEG=45 python3 trunc4.py ...        # reference (see script header)
+NZ=26 TH_DEG=45 python3 red3k.py Re a0 T variant reb tag
+NZ=26 TH_DEG=45 python3 c1.py Re a0 T DT KE tag
+\end{verbatim}
+Argument lists are given in each script header; the exploratory scripts not listed in the table (\code{gen*}, \code{phys*}, \code{wnl*}, \dots) were not re-verified for this paper.
+
+\paragraph{Cost.} Galerkin $\approx1.5$\,min to $t=1000$ (rectangular grid), C1 $\approx7$\,min, M2 $20$--$77$\,min; the reduced closures are therefore not a computational saving.
+
+\section{Notation}
+\label{app:notation}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mode{n}{m}$ & Fourier mode, streamwise $n\alpha$, spanwise $m\beta$ \\
+$\Ubar(y)$, $\UP$, $\dU$ & streamwise-averaged mean flow, Poiseuille base, distortion \\
+$\streak$ & streak fields $\{(v_{0m},\eta_{0m})\}$ \\
+$\amp$ & initial amplitude $|v_{11}(\ys)|$ at $t=0$ \\
+$\Jac,\ \rvec,\ \lvec$ & wave-chain operator, right and left eigenvectors \\
+$\lambda_0,\ \dlfull$ & Poiseuille growth rate; change due to the full base distortion \\
+$\nunl=-\beta E_{11}$ & direct nonlinear growth-rate term \\
+$\betaeff,\ \betaVS$ & Landau-type coefficient and its enstrophy-dependent part (tested form) \\
+$\Rsp[\Ubar,\streak]$ & exact eigenvalue response to the base (Appendix~\ref{app:kernel}) \\
+\bottomrule
+\end{tabular}
+\end{center}

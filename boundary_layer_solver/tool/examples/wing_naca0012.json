@@ -1,0 +1,2 @@
+{"name":"NACA 0012, alpha 2 deg, Re_c 3e6 (2-D TS e^N)","type":"airfoil",
+ "airfoil":{"naca":"0012","alpha_deg":2.0,"Re_c":3e6,"sweep_deg":0.0,"N_crit":9,"resolution":"fast"}}

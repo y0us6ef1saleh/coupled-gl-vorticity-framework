@@ -1,0 +1,11 @@
+=== NACA 0012, alpha 2 deg, Re_c 3e6 (2-D TS e^N) ===
+
+TS N crossings (s/c): {5: '0.1775', 7: '0.2061', 9: '0.2490', 11: '0.2777'}
+N_crit=9.0 -> transition (TS) at s/c = 0.24, x/c = 0.2175
+Laminar separation at s/c = 0.436
+
+WARNINGS:
+  - Inviscid panel-method Ue and a laminar boundary layer; no free-stream turbulence, roughness, compressibility, or separation-bubble physics.
+  - N-factor values are indicators; the transition N_crit must come from the user's own facility/experiment calibration.
+  - Laminar separation of the direct boundary-layer solver at s/c = 0.436: results downstream of it use the unvalidated plateau model and must NOT be used.
+  - Stage 1 (TS): compared with the published LST/PSE transition locations of Halila, Fidkowski & Martins (2019, Table 2; NACA 0012, alpha=0, Ncrit=8.14, Re_c 1-15e6): within 1.6% of their LST in all five cases (RESULTS 32; 70 BL points/14 frequencies/60 stations: resolution 'nominal' or finer). That reference is itself a computation (compressible M=0.1, XFOIL Cp), not an experiment; no experimental airfoil comparison yet; the nonzero-alpha and swept cases have no published benchmark.

@@ -1,0 +1,8 @@
+CFG=30 TH_DEG=30 NZ=38 python3 c1bud.py 7756.7 1e-4 g3_p3_30_1e-4_18.pkl q30a 1000 50 > q30a.log 2>&1
+CFG=30 TH_DEG=30 NZ=38 python3 c1bud.py 7756.7 3e-4 g3_p3_30_3e-4_18.pkl q30b 700 50 > q30b.log 2>&1
+TH_DEG=45 NZ=26 python3 c1bud.py 9500 1e-4 g3_p3_45_1e-4_14.pkl q45a 1000 50 > q45a.log 2>&1
+TH_DEG=45 NZ=26 python3 c1bud.py 9500 3e-4 g3_p3_45_3e-4_14.pkl q45b 490 20 > q45b.log 2>&1
+TH_DEG=60 NZ=26 python3 c1bud.py 13435 1e-4 g3_p3_60_1e-4_12.pkl q60a 930 40 > q60a.log 2>&1
+TH_DEG=60 NZ=26 python3 c1bud.py 13435 3e-4 g3_p3_60_3e-4_12.pkl q60b 310 10 > q60b.log 2>&1
+TH_DEG=45 NZ=26 python3 c1bud.py 8500 2e-4 g3_p3_45R85_2e-4_14.pkl q45c 800 40 > q45c.log 2>&1
+TH_DEG=45 NZ=26 python3 c1bud.py 11300 2e-4 g3_p3_45R113_2e-4_14.pkl q45d 440 20 > q45d.log 2>&1

@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\usepackage{microtype}
+\captionsetup{font=small,labelfont=bf}
+\input{macros}
+\captionsetup{skip=6pt}
+\emergencystretch=3em
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\title{Amplitude and mean-flow reductions for oblique transition in plane Poiseuille flow:\\
+a converged Galerkin reference, closure validity ranges, and the growth-rate budget}
+\author{Yousef Mohamed Mokhtar Saleh\\[2pt]
+\small Mechanical Power Engineering}
+\date{\small Working draft --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We decompose the growth rate of an oblique pair of Tollmien--Schlichting-type waves in plane Poiseuille flow into the part due to the distortion of the base flow and the part due to the direct nonlinear (cubic) term. The reference is a truncated velocity--vorticity Galerkin model whose resolution and truncation are controlled; for every comparison we report the time window in which two references agree to within $2\%$.
+The main finding is a growth-rate budget: in the six cases analysed ($\theta=30^\circ,45^\circ,60^\circ$ at fixed $\Rey\cos\theta$, initial amplitudes $2$--$4\times10^{-4}$), the distortion of the base flow changes the linear growth rate by a factor of roughly $10^{1}$--$10^{2}$ more than the direct cubic term does. This comes from two nearly cancelling effects: the mean-flow distortion is stabilising, whereas the streaks are destabilising in five of the six cases.
+A negative result follows for the saturation coefficient of the form $\betaeff=\beta_0+\betaVS|\omega|^2$ (where $\omega$ is the vorticity variable of the coupled amplitude--vorticity model that motivated this study) acting on $|A|^2A$: in these cases the direct cubic term is too small to be the controlling term, so a coefficient of that form is not supported as a description of the saturation here. We test only these cases and do not claim a general mechanism.
+Two supporting results define where the budget can be trusted. A closed reduced model (dynamic sidebands and mean-flow/streak modes, quasi-steady harmonics) reproduces the reference to a few per cent while the wave is strong (errors up to $21\%$ in the weaker decay phase) for $\amp\le 3\times10^{-4}$ at the three angles, is marginal at $4\times10^{-4}$, and fails at $5\times10^{-4}$ (tested at $60^\circ$). An explicit single-amplitude closure is accurate to about $2\%$ in the wave amplitude through the growth and saturation phase at $45^\circ$, $\amp=2\times10^{-4}$, and degrades during the fast decay; a perturbative response kernel explains the structure of the budget but is accurate only for small base distortion.
+The nonlinear solver is checked against published two-dimensional Landau coefficients; the oblique three-dimensional stage has no independent check yet. We make no claim about the regularity of the three-dimensional Navier--Stokes equations.
+\end{abstract}
+
+\noindent\textbf{Keywords:} oblique transition; plane Poiseuille flow; Galerkin truncation; reduced-order model; amplitude equation; streaks; non-normality.
+
+\section{Introduction}
+
+Weakly nonlinear descriptions of transition couple an amplitude equation of Landau type to an equation for the mean flow driven by the wave Reynolds stress \cite{Stuart1960,Watson1960}. In three-dimensional settings the relevant mean flow is the streamwise-averaged field, which contains spanwise-periodic streaks in addition to the plane-parallel distortion, and secondary instability of such streaky states is well established \cite{Herbert1988,SchmidHenningson2001}.
+The question addressed here is quantitative and narrow: given a converged numerical reference for an oblique wave pair in plane Poiseuille flow, \emph{which terms must a reduced amplitude--mean-flow model retain, and over what range of amplitudes does a given closure reproduce the reference?}
+
+The central result is (iii), a decomposition of the instantaneous growth rate of the wave into a linear base-flow part and a direct nonlinear part (Sections~\ref{sec:budget}--\ref{sec:kernel}). It rests on two methodological items that define its range of validity: (i) a reference model whose truncation and resolution are controlled and whose agreement window is reported with each comparison (Section~\ref{sec:ref}); and (ii) reduced closures and their validity ranges in angle and initial amplitude (Sections~\ref{sec:closures}--\ref{sec:c1}).
+
+The study was motivated by a coupled amplitude--vorticity model, in which a Landau-type amplitude equation has a saturation coefficient that depends on the vorticity of the wave, $\betaeff=\beta_0+\betaVS|\omega|^2$ (here $\omega$ is the vorticity $\nabla\times\mathbf u'$ of the perturbation about the streamwise-averaged mean flow; see the notation paragraph below), derived and checked first in a two-dimensional model flow. Whether such a closure can describe the oblique-wave problem in a wall-bounded shear flow is a concrete question: it can be answered only by measuring which terms control the growth of the wave, and that is what Sections~\ref{sec:budget}--\ref{sec:kernel} do. Oblique waves are of interest because a pair of oblique modes is the standard route to rapid transition through streak growth and secondary instability \cite{SchmidHenningson1992,SchmidHenningson2001}; the non-normality of the linearised operator, which makes small base-flow changes matter, is discussed in \cite{Trefethen1993}; and the amplitude equation originates with Landau and was developed for parallel flows in \cite{Landau1944,Stuart1960,Watson1960,StewartsonStuart1971}.
+
+The scope is deliberately limited. All results are for plane Poiseuille flow at fixed $\Rey\cos\theta$, an initial condition consisting of one linear eigenmode, and streamwise harmonics $n\le2$. What was not tested is listed explicitly in Section~\ref{sec:limits}. Nothing here bears on global regularity of the Navier--Stokes equations.
+
+\paragraph{Notation: the vorticity $\omega$.}
+Throughout, $\mathbf u=\bar{\mathbf U}(y,t)+\mathbf u'$ with $\bar{\mathbf U}$ the streamwise average, and $\boldsymbol\omega'=\nabla\times\mathbf u'$ is the vorticity of the wave (perturbation) field; $\omega$ without further qualification means $\boldsymbol\omega'$, and in two dimensions it is the scalar $\omega=\partial_xv-\partial_yu=-\nabla^2\psi$. For a single Fourier mode $\mathbf u'=\mathrm{Re}[\hat{\mathbf u}(y)\,e^{\ii(\alpha x+\beta z-\Omega t)}]$ the vorticity amplitude is $\hat{\boldsymbol\omega}=(\ii\alpha,\partial_y,\ii\beta)\times\hat{\mathbf u}$, its squared modulus is $|\hat{\boldsymbol\omega}|^2=|\hat\omega_x|^2+|\hat\omega_y|^2+|\hat\omega_z|^2$, and the phase average is $\langle|\boldsymbol\omega'|^2\rangle=\tfrac12|\hat{\boldsymbol\omega}|^2$. The ``wave enstrophy'' used in Section~\ref{sec:budget} is the unaveraged wall-normal integral $\int|\hat{\boldsymbol\omega}|^2\,\dd y$ of the fundamental mode $(1,1)$ (no factor $\tfrac12$, no division by the mean-flow enstrophy).
+
+\section{The two-dimensional starting point: a closed mean-flow--amplitude system}\label{sec:2d}
+The coupled model was first derived and checked in two dimensions, where the wave force on the mean flow can be written exactly. Take Kolmogorov flow in a periodic box of streamwise wavenumber $k=1/2$, forced so that the laminar flow is $U_b=\sin y$, $\psi$ the streamfunction ($u=\partial_y\psi$, $v=-\partial_x\psi$) and $\omega=-\nabla^2\psi$. Write $\Rey=U_{\max}L/\nu$ with the laminar amplitude and the length $L$ set to one, and split the flow into the $x$-average $\bar U(y,t)$ and the wave. Averaging the momentum equation in $x$ gives the exact mean-flow equation
+\begin{equation}
+\partial_t\bar U=\langle v'\omega'\rangle+\frac1{\Rey}\bigl(\partial_{yy}\bar U+\sin y\bigr),\qquad \langle v'\omega'\rangle=-\partial_y\langle u'v'\rangle ,
+\label{eq:2d-mean}
+\end{equation}
+that is, the wave acts on the mean flow only through the average of $v'\omega'$ (the wave force). Retain the first harmonic of the mean flow, $\bar U=U_0(t)\sin y$, and the fundamental wave, $\mathbf u'=a(t)\,\mathrm{Re}[\hat{\mathbf u}_R(y)\,e^{\ii kx}]$, where $\hat{\mathbf u}_R$ is the most unstable eigenfunction of the linearisation about $U_0\sin y$ at local Reynolds number $R=\Rey\,U_0$, normalised to unit maximum speed, and $a$ is the maximum speed of the wave. Projecting \eqref{eq:2d-mean} on $\sin y$ and using the growth rate $U_0\,s(R)$ of the wave on the flow $U_0\sin y$ gives the closed pair
+\begin{equation}
+\frac{\dd U_0}{\dd t}=\frac{1-U_0}{\Rey}-\kappa(R)\,a^2,\qquad
+\frac{\dd a}{\dd t}=U_0\,s(R)\,a,\qquad R=\Rey\,U_0 ,
+\label{eq:2d-closed}
+\end{equation}
+where $s(R)$ is the real part of the leading eigenvalue on the unit flow at Reynolds number $R$, and $\kappa(R)=2\,\mathrm{Im}\,c_1$ with $c_1$ the $e^{\ii y}$ coefficient of $\langle v'\omega'\rangle$ evaluated for the unit-amplitude eigenfunction (both are computed numerically from the same linear operator, no fitting). Equation \eqref{eq:2d-closed} contains no free parameter: the effect of the wave on the mean flow is the phase average of $v'\omega'$ evaluated with the linear eigenfunction, and the dependence of the growth rate on the wave only enters through $U_0$.
+
+\paragraph{Closed form at saturation.} A steady state requires $s(R)=0$, i.e.\ $R=R_c$ with $R_c=2.048901$ the critical Reynolds number at $k=1/2$, so that
+\begin{equation}
+U_0^{\mathrm{sat}}=\frac{R_c}{\Rey},\qquad
+a_{\mathrm{sat}}^2=\frac{\Rey-R_c}{\kappa(R_c)\,\Rey^2},\qquad \kappa(R_c)=0.2494 .
+\label{eq:2d-sat}
+\end{equation}
+The mean flow is reduced exactly to marginal stability, and the saturated amplitude is set by the wave force at $R_c$. Near threshold, $U_0\approx1-\Rey\,\kappa\,a^2$ is slaved to the wave (relaxation rate $1/\Rey$ against growth rate $s\to0$), and \eqref{eq:2d-closed} reduces to a Landau equation $\dd a/\dd t=s(\Rey)\,a-\beta_0\,a^3$ with $\beta_0=\Rey^2\,\kappa\,s'(\Rey)$ for the mean-flow part of the saturation; this expression omits the contribution of the second harmonic and is therefore not the full Landau coefficient.
+
+\paragraph{Check against the full two-dimensional equations.} Equation \eqref{eq:2d-closed} was integrated for $\Rey=2.2$ from $a_0=10^{-3}$ and compared with a direct spectral solution of the two-dimensional Navier--Stokes equations (harmonics $|n|\le4$ in $x$, $|q|\le24$ in $y$, fourth-order Runge--Kutta, $\dd t=0.01$). The mean-flow amplitude $U_0$ and the wave amplitude $a$ are respectively $0.9741$, $0.2216$ (closed system) and $0.9734$, $0.2243$ (full equations) at $t=400$, and at saturation $U_0=0.9313$, $a=0.3538$ (closed system, \eqref{eq:2d-sat}) against $0.9282$, $0.3619$ (full equations); the differences are $0.3\%$ in $U_0$ and $2.2\%$ in $a$. At $\Rey=2.5$ ($\dd t=0.005$) the saturated values are $U_0=0.8196$, $a=0.5379$ (closed system) against $0.8126$, $0.5492$ (full equations), i.e.\ $0.9\%$ and $2.1\%$. Two Reynolds numbers ($\Rey/R_c=1.07$ and $1.22$) and one resolution were tested; the reduction was not tested at larger $\Rey/R_c$, nor against a higher resolution, and it contains one wave harmonic and one mean-flow harmonic only, and the residual difference is not attributed to a specific neglected term.
+
+\paragraph{Relation to the rest of the paper.} Equation \eqref{eq:2d-closed} is the case in which the wave force can be taken from the exact linear eigenfunction. For the oblique pair in a channel the same decomposition applies, but the wave force then feeds a spanwise-dependent streak and the growth rate depends on the distortion through a response functional; Sections~\ref{sec:budget}--\ref{sec:kernel} measure that dependence for the oblique pair, as the test of whether a scalar closure such as $\betaeff=\beta_0+\betaVS|\omega|^2$ can describe it.
+
+\section{Relation to previous work}
+Oblique-wave transition was identified by Schmid and Henningson~\cite{SchmidHenningson1992}; streak breakdown and thresholds in channel flow were studied by Reddy \emph{et al.}~\cite{Reddy1998} through linear analysis of streaks supported by direct simulation. Waleffe~\cite{Waleffe1997} describes a self-sustaining cycle (rolls, streaks, wave instability, nonlinear regeneration of rolls) and quantifies its stages, but does not split a growth rate into base-flow and direct nonlinear parts: streak growth rates come from linearisation about the streaky flow, and feedback is assessed by comparing forcing with roll profiles. Hall and Smith~\cite{HallSmith1991} derive strongly nonlinear vortex--wave interaction equations in boundary layers, where the mean flow is entirely altered; their result is an interactive equation system, not a growth-rate budget. Herbert~\cite{Herbert1988} treats secondary instability about a saturated primary wave. Classical Landau-coefficient work~\cite{Stuart1960,Watson1960,SenVenkateswarlu1983} concerns the two-dimensional wave and is used here only as a benchmark (Table~\ref{tab:landau}).
+What the present work adds is narrower: for TS-supercritical oblique waves at $Re\cos\theta=6717.5$, the growth rate is written as $\lambda_0+\Delta\lambda_{\rm full}+\nu_{\rm nl}$ and the base-flow distortion is separated from the direct nonlinear term in six converged cases. We did not find this specific decomposition in the works we read; this reflects what we read, not a survey of the whole literature. We read abstracts or partial texts only; no claim of full coverage is made.
+
+\section{Formulation}
+\label{sec:form}
+
+\subsection{Flow and Squire equivalence}
+
+We consider incompressible flow between plane walls at $y=\pm1$ with base flow $U_P(y)=1-y^2$, Reynolds number $\Rey$ based on the centreline velocity and the half-width, and the volume flux held constant at $4/3$ (per unit span and length in $x$ and $z$). An oblique pair of waves with wavenumber vector $(\alpha,\pm\beta)$, $\alpha=K\cos\theta$, $\beta=K\sin\theta$, $K=1.02056$, is superposed. By Squire's theorem \cite{Squire1933} the linear problem for the pair is equivalent to a two-dimensional wave at Reynolds number $\Rey\cos\theta$. We fix $\Rey\cos\theta=6717.5$, so that $\Rey=7756.7,\ 9500,\ 13435$ at $\theta=30^\circ,45^\circ,60^\circ$. The equivalent two-dimensional wave has $K=1.02056$ and growth rate $\sigma_{2D}\approx1.31\times10^{-3}$; the oblique linear growth rate is $\lambda_0=\sigma_{2D}\cos\theta$, i.e.\ $\lambda_0=1.13\times10^{-3},\ 9.26\times10^{-4},\ 6.55\times10^{-4}$ at $30^\circ,45^\circ,60^\circ$, with frequencies $0.227,\ 0.186,\ 0.131$ (computed from the full eigenproblem; the oblique growth rates are consistent with $\sigma_{2D}\cos\theta$).
+
+\subsection{Velocity--vorticity Galerkin model}
+
+The perturbation is written in terms of the wall-normal velocity $v$ and wall-normal vorticity $\eta=\partial_z u-\partial_x w$. About the laminar profile $\UP(y)=1-y^2$, the governing evolution equations are
+\begin{align}
+\Big(\partial_t+\UP\partial_x-\tfrac1{\Rey}\nabla^2\Big)\nabla^2 v-\UP''\partial_x v&=\mathcal N_v(\mathbf u),\label{eq:v}\\
+\Big(\partial_t+\UP\partial_x-\tfrac1{\Rey}\nabla^2\Big)\eta+\UP'\partial_z v&=\mathcal N_\eta(\mathbf u),\label{eq:eta}
+\end{align}
+subject to no-slip conditions $v=\partial_yv=\eta=0$ at $y=\pm1$, where $\mathcal N_v$ and $\mathcal N_\eta$ are the wall-normal velocity and vorticity projections of the nonlinear advection term $(\mathbf u\cdot\nabla)\mathbf u$, coupled to the constant-flux evolution of the streamwise-averaged $(0,0)$ mean flow $\Ubar(y)$. Fourier modes are labelled $\mode{n}{m}$ with streamwise wavenumber $n\alpha$ and spanwise wavenumber $m\beta$; only modes with $n+m$ even are generated by the oblique pair, and a symmetric (cosine/sine) parametrisation in $z$ is used so that $m\ge0$. The $\mode{0}{m}$ modes with $m\ge2$ are the streamwise-averaged streaks and streamwise vortices, $\mode{0}{0}$ is the mean flow $\Ubar(y)$, and $\mode{1}{1}$ is the fundamental. In the wall-normal direction we use $N=64$ Chebyshev collocation points ($65$ nodes); time stepping is Crank--Nicolson for the viscous terms and Adams--Bashforth for the nonlinear terms ($\Delta t=0.05$), and the nonlinear products are evaluated pseudo-spectrally on a rectangular $N_x\times N_z$ grid. The amplitude is quantified by
+\begin{equation}
+a_0 = |v_{11}(\ys)|\quad\text{at } t=0,\qquad \ys\approx0.5 ,
+\end{equation}
+with $\ys=0.5141$ the Chebyshev node (index $21$ of $65$) nearest to $0.5$; the same point is used for $v_{02}(\ys)$ and the other mode diagnostics below. Initial conditions are the linear eigenvector of the $(1,1)$ mode of the Orr--Sommerfeld--Squire system on $U_P$, normalised so that $|v_{11}(\ys)|=a_0$ (Section~\ref{sec:ref} comments on the earlier initialisation with $\eta=0$). If the wall-normal resolution is changed, the physical point $\ys=0.5141$ must be kept fixed; otherwise the nominal $\amp$ shifts by a few per cent (see the resolution test in Section~\ref{sec:ref}).
+
+\subsection{Verification protocol}
+
+A comparison between a reduced model and the Galerkin reference is attributed to the reduced model only if two further conditions hold: the reference itself is converged in the mode truncation, and it is free of aliasing. We therefore always compute two references with different spanwise truncations $m\le M_1<M_2$, define the \emph{agreement window} as the longest interval on which $|v_{11}(\ys)|$ and $|v_{02}(\ys)|$ of the two references agree to within $2\%$, and report errors only inside this window.
+
+
+\paragraph{Independent check of the nonlinear term.}
+The stepper evaluates the nonlinearity in rotational form ($\mathbf u\times\boldsymbol\omega$). As a check we recomputed it in convective form $-(\mathbf u\!\cdot\!\nabla)\mathbf u$ on a separate $12\times40$ horizontal grid, projected it onto the $(v,\eta)$ equations, and compared, for a state taken from the stepper at $\theta=45^\circ$, $Re=9500$, $a_0=3\times10^{-4}$, $t=100$, modes $n\le2$, $m\le6$. The two forms agree to a relative $3\times10^{-3}$, $4\times10^{-5}$ and $1\times10^{-8}$ for $N=48$, $64$, $96$ Chebyshev intervals. The residual is wall-normal aliasing, which differs between the two forms and falls spectrally with $N$; it is not an error in the coupling. The mean-flow forcing agrees to $10^{-19}$, the reconstructed velocity has $\nabla\!\cdot\mathbf u\sim10^{-17}$, and the perturbation energy transfer $\langle\mathbf u'\!\cdot(\mathbf u'\!\cdot\!\nabla)\mathbf u'\rangle$ vanishes to $10^{-17}$. This tests the implementation of the nonlinear coupling; it is not a comparison with an independently written Navier--Stokes code or with published oblique-stage data, which we did not have.
+\input{sections/methods_alg}
+
+\section{The truncated Galerkin reference}
+\label{sec:ref}
+
+\paragraph{Dealiasing.} With streamwise harmonics up to $n_{\max}$ and spanwise up to $m_{\max}$, the grid must satisfy $N_x\ge3n_{\max}+1$ and $N_z\ge3m_{\max}+1$. A square grid with $N_x=26$ and $m_{\max}=12$ (below this limit) produced a spurious blow-up near $t\approx220$ driven by the edge mode; references were regenerated with $N_z=38$ ($m\le12$) and $N_z=50$ ($m\le16$). Results are insensitive to $N_x$ above the limit ($N_x=8$ and $12$ give identical results for $n\le2$). Using $N_x$ and $N_z$ independently gives a lossless speed-up of $2.6$--$3.3\times$ over the square grid.
+
+\paragraph{Completeness rule.} Reproducing a converged reference requires all modes $n\le2$, $m\le M$ with $M\beta\approx6$--$7$, i.e.\ $M=8$ at $45^\circ$ and $60^\circ$ and $M=12$ at $30^\circ$. This was verified for $\amp$ from $10^{-4}$ to $5\times10^{-4}$ and for $\Rey$ between $8800$ and $10500$ at $45^\circ$ against references with larger spanwise truncations ($m\le16$ up to $m\le28$, depending on the case).
+
+\paragraph{Linear benchmark and numerical resolution.} The linear solver reproduces the neutral point of plane Poiseuille flow: at $K=1.02056$ the growth rate $\sigma_{2D}$ is $-1.2\times10^{-4}$ at $\Rey=5700$, $-3.0\times10^{-9}$ at $\Rey=5772.22$ (with $c_r=0.26400$) and $+4.6\times10^{-5}$ at $\Rey=5800$, i.e.\ marginal stability at the known critical Reynolds number $5772.22$. For the nonlinear solver we repeated a $45^\circ$, $\amp=2\times10^{-4}$, $m\le8$ run to $t=600$ with $\Delta t=0.025$ instead of $0.05$, and with $N=80$ and $N=96$ instead of $64$ (the initial condition scaled to the same $L^2$ norm of $v_{11}$, which is grid independent). Halving $\Delta t$ changes $|v_{11}|$, $|v_{02}|$ and $\|\Ubar-\UP\|_2$ by at most $1.0\times10^{-4}$, $1.8\times10^{-4}$ and $3.4\times10^{-4}$ (relative); raising $N$ changes them by at most $8\times10^{-6}$, $1.0\times10^{-5}$ and $1.6\times10^{-5}$. Wall-normal resolution and time step are therefore not limiting at the present accuracy. (A first version of the $N$ test, which fixed the amplitude at the nearest node to $0.5$, gave differences of up to $5\%$ only because the node moves with $N$; this is the reason for the remark in Section~\ref{sec:form}.)
+
+\paragraph{Nonlinear benchmark: the Landau coefficient at $\Rey_c$.} The two-dimensional ($\theta=0$) wave at the critical point $\Rey=5772.22$, $\alpha=1.02056$ has a published first Landau coefficient (centre-line scaling) $\mu_2$ defined by $\dd|A|/\dd t=\mathrm{Re}\,\mu_2|A|^3$ at $\Rey_c$. The values quoted by Hagan and Priede \cite{HaganPriede} are $30.957$ for constant flow rate (Fujimura's amplitude-expansion value $30.96126$) and $29.659$ for constant pressure gradient (Sen and Venkateswarlu: $29.46$ \cite{SenVenkateswarlu1983}). We obtained $\mu_2$ in two ways.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{Time-stepping solver (the one used in all results above).} The wave amplitude $|v_{10}(0)|$ is held fixed by rescaling after every step, the harmonics and the mean flow relax at constant flux until $g=\dd\ln|A|/\dd t$ is stationary ($\sim5000$ time units), and $g/|A|^2$ is extrapolated to $|A|\to0$. The time-stepping error of $g$ is $O(\Delta t^2)$ (measured at $|A|=10^{-5}$: $4.6\times10^{-6}$, $1.0\times10^{-6}$, $2.4\times10^{-7}$ for $\Delta t=0.1,0.05,0.025$) and is removed by Richardson extrapolation from $\Delta t=0.1$ and $0.05$.
+\item \emph{Independent steady solver.} A separate program (streamfunction formulation, Newton iteration, no time stepping, its own evaluation of the nonlinear term and mean-flow balance; it shares with the main code only the Chebyshev differentiation matrix and the linear eigenvector used as initial guess) solves for the locked-amplitude travelling state with complex growth--frequency $s_1$ unknown, mean flow from the Reynolds-stress balance at constant flux (or constant pressure gradient), and one harmonic; $\mu_2=\lim\mathrm{Re}\,s_1/|A|^2$.
+\end{enumerate}
+\begin{table}[h]
+\centering
+\caption{First Landau coefficient at $\Rey_c=5772.22$, $\alpha=1.02056$. ``$v$-norm'' is $\mu_2$ for the amplitude $A_v=|v_{10}(0)|$ (the one used in this paper); ``$\psi$-norm'' is for $A_\psi=|\hat\psi(0)|=A_v/\alpha$, i.e.\ $\mu_2^\psi=\alpha^2\mu_2^v$, and is the normalisation in which the published values are matched.}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Case & $v$-norm & $\psi$-norm & published & difference \\
+\midrule
+Constant flux, steady solver & $29.73$ & $30.96$ & $30.961$ \cite{HaganPriede} & $+0.01\%$ \\
+Constant flux, time stepper & $29.5\pm0.2$ & $30.7\pm0.2$ & $30.961$ & $-0.8\%$ \\
+Constant pressure gradient, steady solver & $28.51$ & $29.69$ & $29.659$ \cite{HaganPriede} & $+0.1\%$ \\
+\quad ratio flux/pressure, steady solver & \multicolumn{2}{c}{$1.0428$} & $1.0438$ & $-0.1\%$ \\
+\bottomrule
+\end{tabular}
+\label{tab:landau}
+\end{table}
+Table~\ref{tab:landau} shows that the independent solver reproduces both published values to about $0.1\%$, and the ratio flux/pressure, which does not depend on the amplitude normalisation, to $0.1\%$. The normalisation itself is an inference: the cited source normalises the critical mode by ``$\hat w(0)=1$'' without stating which field $w$ is, and we found that the match holds for the centre-line streamfunction ($4\%$ lower in the $v$-norm), not that the source states it. The time-stepping solver agrees with the steady one to about $0.8\%$ in the limit $|A|\to0$; at finite amplitude the two differ more (at $|A|=10^{-3}$, $2\times10^{-3}$, $3.5\times10^{-3}$, $5\times10^{-3}$ the $v$-norm values of $g/|A|^2$ are $29.30$, $28.75$, $27.08$, $24.84$ against $29.61$, $29.27$, $28.25$, $26.64$ for the steady solver), consistent with a difference in the $O(|A|^4)$ term between the two definitions of the locked state; we did not isolate the cause. This benchmark tests the advective nonlinearity, the harmonic generation and the constant-flux mean-flow response of the code in the two-dimensional limit. It does \emph{not} test the oblique three-dimensional stage, for which we know of no published coefficient that we could compare against.
+
+\paragraph{Convergence windows.} The windows are limited by the dynamics, not by the code. At $\amp=10^{-3}$, $45^\circ$, references with $m\le12$ and $m\le16$ agree only to $t\approx90$ and the solution breaks down near $t\approx130$--$140$. At $60^\circ$, $\amp=5\times10^{-4}$ the $m\le16$, $20$, $28$ references agree to $t\approx140$ ($<0.1\%$ in $v_{11}$), differ by $1.7\%$ at $t=160$ and by $14\%$ ($m\le16$) and $5\%$ ($m\le20$) against $m\le28$ at $t=180$, and do not converge after $t\approx200$, when the wave amplitude has dropped to $\sim6\times10^{-5}$ and re-grows with high sensitivity. At $60^\circ$, $\amp=4\times10^{-4}$ the window is $t\le230$. At $30^\circ$ and $45^\circ$ the windows are longer (Table~\ref{tab:range}); Figure~\ref{fig:windows} shows the difference between the two references as a function of time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_windows.pdf}
+\caption{Relative difference in $|v_{11}(\ys)|$ between the two converged references ($m\le38/28$ at $30^\circ$, $m\le28/20$ at $45^\circ$ and $60^\circ$), for the amplitudes of Table~\ref{tab:range} and for $\amp=5\times10^{-4}$ at $60^\circ$. The dotted line is the $2\%$ criterion that defines the agreement window; errors of the reduced models are reported only before the curve crosses it (the $v_{02}$ criterion is applied in the same way).}
+\label{fig:windows}
+\end{figure}
+
+\paragraph{Initialisation.} An earlier set of references started from $(v_{11},\eta_{11})=(v,0)$, which is not an eigenstate; the resulting transient in the streak amplitude $v_{02}$ is spurious for the present purposes (it decays, but at $t=10$ the streak is $2.6\times$ too small). All results below use the eigenvector initialisation. With it, $m\le8$ and $m\le12$ references at $45^\circ$, $\amp=2\times10^{-4}$ agree in $v_{11}$ to within $0.2\%$ up to $t=500$ and to $3.4\%$ at $t=1000$ (and in the mean flow to $3.4\%$ at $t=1000$).
+
+Figure~\ref{fig:traj} shows the reference dynamics at the three angles for $\amp=3\times10^{-4}$: the wave grows and saturates, the streak amplitude and the mean-flow distortion grow, and the wave then decays; the distortion is largest at $60^\circ$, which is why that angle is the most demanding test of the closures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_traj.pdf}
+\caption{Reference trajectories at $\amp=3\times10^{-4}$ inside the agreement window: wave amplitude, streak amplitude and $L^2$ norm of the mean-flow distortion at $30^\circ$, $45^\circ$ and $60^\circ$.}
+\label{fig:traj}
+\end{figure}
+
+\section{Reduced closures and their validity range}
+\label{sec:closures}
+
+\subsection{Definition}
+
+The reduced model \textbf{M2} keeps as dynamical fields the fundamental $(1,1)$, its sidebands $(1,3),(1,5),(1,7)$ and the mean-flow/streak modes $(0,2),(0,4),(0,6),(0,8)$ with $\Ubar$; the harmonics $(2,0),(2,2),(2,4)$ are \emph{slaved}: at each step they are the solution of the quasi-steady equations in a frame rotating with the fundamental frequency, obtained from a real-linear solve with a probed Jacobian. At $30^\circ$ the dynamical set is extended to $m\le12$ (\textbf{M3}). The harmonics $(2,6),(2,8)$ are omitted. Slaving the sidebands together with the harmonics gave an ill-conditioned system (condition number $\sim10^{15}$) and was abandoned. A model without harmonics (\textbf{N0}) gives mean-flow errors of $14$--$18\%$ and $v_{11}$ errors of up to $45\%$ at $45^\circ$, $\amp=2\times10^{-4}$, so the harmonics are required.
+
+\subsection{Validity range}
+
+Table~\ref{tab:range} reports errors of the closed model relative to the converged reference inside the agreement window. $v_{11}$ is split by wave strength, because relative errors grow when the wave has decayed: ``large'' is $|v_{11}|\ge0.4$ of the peak, ``mid'' is $0.1$--$0.4$ of the peak.
+
+\begin{table}[t]
+\centering
+\caption{Maximum errors of the closed model (M2; M3 at $30^\circ$) against the converged reference, inside the agreement window (reference: $m\le28/20$, and $38/28$ at $30^\circ$). $\amp$ is the initial amplitude.}
+\label{tab:range}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$\theta$ & $\amp$ & window & $v_{11}$ large & $v_{11}$ mid & $v_{02}$ & mean flow \\
+\midrule
+$30^\circ$ & $3\times10^{-4}$ & $t\le600$ & 0.1\% & 0.0\% & 0.1\% & 0.2\% \\
+$30^\circ$ & $4\times10^{-4}$ & $t\le1200$ & $4.5\%^{a}$ & -- & 0.5\% & 3.5\% \\
+$45^\circ$ & $3\times10^{-4}$ & $t\le600$ & 3.7\% & 5.0\% & 1.6\% & 2.0\% \\
+$45^\circ$ & $4\times10^{-4}$ & $t\le600$ & 12.0\% & 17.9\% & 3.1\% & 5.1\% \\
+$60^\circ$ & $3\times10^{-4}$ & $t\le550$ & 4.5\% & 21.0\% & 1.1\% & 2.7\% \\
+$60^\circ$ & $4\times10^{-4}$ & $t\le230$ & 8.3\% & 72.0\% & 1.8\% & 4.6\% \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^{a}$ Over the whole window (all wave strengths, relative to $m\le38$); the error rises at the onset of decay ($t\approx600$: $v_{11}$ 3.0\%, mean flow 3.4\%) and then stays between $2.5$ and $3.8\%$ in $v_{11}$ while the mean-flow error falls to $0.5\%$ at $t=1200$.
+\end{table}
+
+For $\amp\le2\times10^{-4}$ earlier comparisons (against the $13$-mode truncated model with $m\le8$, whose completeness was verified separately) give $v_{11}$, $v_{02}$ and mean-flow errors of $\le4.1\%$, $\le0.8\%$, $\le1.2\%$ at $45^\circ$ for $\amp=2\times10^{-4}$ ($t\le1000$), $\le4.0\%$, $\le0.6\%$, $\le1.7\%$ for $\amp=10^{-4}$ ($t\le1400$), and $\le0.7\%$, $\le0.5\%$, $\le1.0\%$ at $60^\circ$ ($t\le1000$). We therefore take $\amp\le3\times10^{-4}$ as the validated range, $\amp=4\times10^{-4}$ as marginal, and $\amp\ge5\times10^{-4}$ as outside the range. The qualifier matters: the errors quoted as ``a few per cent hold while the wave is strong; in the weaker decay phase the relative error of $v_{11}$ reaches $21\%$ at $60^\circ$, $\amp=3\times10^{-4}$ (Table~\ref{tab:range}), because the quantity itself is small there. Figure~\ref{fig:validity} shows the curves and the error history.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_validity.pdf}
+\caption{Wave amplitude $|v_{11}(\ys)|$ of the closed model (M3 at $30^\circ$, M2 at $45^\circ$ and $60^\circ$) against the converged reference inside the agreement window (top two rows: $\amp=3\times10^{-4}$ and $4\times10^{-4}$) and its relative error (bottom row; dotted line: $5\%$). The error grows when the wave decays and is largest at $60^\circ$, $\amp=4\times10^{-4}$.}
+\label{fig:validity}
+\end{figure}
+
+\subsection{Why the closure fails at $\amp=5\times10^{-4}$}
+
+At $60^\circ$, $\amp=5\times10^{-4}$, M2 follows the reference to $t\approx140$ (errors up to $4\%$ in $v_{11}$ and $5\%$ in the mean flow, growing steadily from $0.3\%$ at $t=20$), then deviates (e.g.\ $+41\%$ at $t=160$) and fails numerically at $t\approx277$. Because the reference is only converged to $t\approx160$, only the window $t\le160$ is interpretable. Within it, the $m\le8$ truncation itself is accurate ($2.2\%$ at $t=160$), so the failure is not a lack of spanwise modes; Table~\ref{tab:variants} compares closure variants.
+
+\begin{table}[t]
+\centering
+\caption{Error in $v_{11}$ (\%) against the $m\le28$ reference, $60^\circ$, $\amp=5\times10^{-4}$. M4: $(2,0)$ made dynamic; N2: $(2,0),(2,2),(2,4)$ dynamic, no slaving; M: slaving of all of $(2,0)$--$(2,8)$. The $m\le8$ column is the full truncated model.}
+\label{tab:variants}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$t$ & M2 & M4 & N2 & M & $m\le8$ \\
+\midrule
+100 & $-1.0$ & $-0.8$ & $+0.1$ & $-3.6$ & $0.0$ \\
+120 & $-4.2$ & $-2.4$ & $+1.5$ & $-31.8$ & $0.0$ \\
+140 & $-3.5$ & $+0.2$ & $+9.9$ & $-35.6$ & $+0.4$ \\
+160 & $+41$ & $+30$ & $+42$ & $+79$ & $+2.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations follow. First, N2 --- which has no slaving at all --- is already wrong by $10\%$ at $t=140$ and $42\%$ at $t=160$, so the dominant source of error at late times in this case is the \emph{absence of the harmonics $(2,6),(2,8)$}, not the quasi-steady approximation; slaving $(2,6),(2,8)$ is considerably worse (M). Second, the quasi-steady slaving itself costs $3$--$5\%$ at $t=120$--$140$ (M2 versus N2), and making $(2,0)$ dynamic improves $v_{11}$ there but not the mean flow ($6.3\%$ versus $5.4\%$). Including $(2,6),(2,8)$ dynamically moves the model toward the full Galerkin system and removes its reduced character. Figure~\ref{fig:variants} shows the same comparison as curves. This explanation is established for $60^\circ$ and $t\le160$ only; we did not test it at other angles, and we consider it the most likely, not the only, reason for the breakdown.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_variants.pdf}
+\caption{$|v_{11}(\ys)|$ at $60^\circ$, $\amp=5\times10^{-4}$: the $m\le28$ reference, the full $m\le8$ truncation, and the closure variants of Table~\ref{tab:variants}. Only $t\le160$ is interpretable, because the references stop agreeing afterwards; the right panel enlarges the interval where the variants separate.}
+\label{fig:variants}
+\end{figure}
+
+\section{An explicit single-amplitude closure}
+\label{sec:c1}
+
+\subsection{Construction}
+
+The explicit closure \textbf{C1} replaces the dynamical fields of the wave by a single real amplitude $a(t)$. Let $\Jac[\Ubar,\mathbf{s}]$ be the linearisation of the wave chain consisting of the modes $(1,1),(1,3),(1,5),(1,7)$ about the instantaneous base consisting of the mean flow $\Ubar$ and the streak fields $\mathbf{s}=\{(v_{0m},\eta_{0m})\}$, and let $\lambda,\ \rvec,\ \lvec$ be its eigenvalue of interest and the right and left eigenvectors ($\lvec^{\!\top}\rvec=1$, $\rvec$ normalised to $\varphi_{11}(\ys)=1$). The wave is $a\rvec$ with harmonics $\mathbf h_{\rm slaved}$ slaved as in M2, coupled to the streamwise-averaged base $(\Ubar,\streak)$ through the two-equation closure (E1--E2):
+\begin{align}
+\frac{\dd a}{\dd t} &= \Big[\mathrm{Re}\,\lambda[\Ubar,\streak] \;+\; \mathrm{Re}\,\gamma \;+\; \nunl\Big]\,a ,
+\label{eq:E1}\\
+\partial_t\begin{pmatrix}\Ubar\\ \streak\end{pmatrix} &= \mathcal L_0\begin{pmatrix}\Ubar\\ \streak\end{pmatrix} + \mathbf F_{\rm RS}\big[a\rvec,\mathbf h_{\rm slaved}\big],
+\label{eq:E2}
+\end{align}
+where
+\begin{equation}
+\gamma = -\lvec^{\!\top}\partial_t\rvec,\qquad
+\nunl=\mathrm{Re}\,\mathcal G_{\rm fix}[\Ubar,\streak,a\rvec,\mathbf h_{\rm slaved}]-\mathrm{Re}\,\lambda=-\beta[\Ubar,\streak]\,E_{11}.
+\label{eq:lag}
+\end{equation}
+Here $\mathcal G_{\rm fix}=\langle v_{11},\partial_t v_{11}\rangle/\langle v_{11},v_{11}\rangle$ is the instantaneous growth rate of the dressed state evaluated \emph{at the instantaneous eigenvector shape} (so it contains no lag), $E_{11}\propto a^2$ is the energy of the fundamental, $\mathcal L_0$ is the linear viscous operator acting on the $\mode{0}{m}$ modes at constant volume flux, and $\mathbf F_{\rm RS}$ is the Reynolds-stress forcing of the dressed wave. The term $\gamma$ is the first-order adiabatic (geometric) correction accounting for the lag of the wave shape behind the instantaneous eigenvector; it is evaluated from the change of $\rvec$ between successive eigen-solves. Because the force $\mathbf F_{\rm RS}$ on the $\mode{0}{m}$ modes is stationary in the frame of the wave, the time step in \eqref{eq:E2} can be taken $1$--$2$ instead of $0.05$ without changing the result. The eigenproblem is re-solved every $10$ time units; shortening this to $4$--$6$ time units did not materially improve the result (maximum $v_{11}$ error $27\%$ and $35\%$ against $29\%$) and makes the finite-difference estimate of $\gamma$ noisier.
+
+Equation~\eqref{eq:E1} is an amplitude equation with state-dependent coefficients; it is not of Landau form with a fixed $\beta$, because the dominant dependence on $a$ enters through the base ($\Ubar,\streak$) evolved by \eqref{eq:E2}. That is the content of Section~\ref{sec:budget}.
+
+\subsection{Accuracy}
+
+Figure~\ref{fig:c1} and Table~\ref{tab:c1} compare C1 with the $m\le12$ reference ($45^\circ$, $\amp=2\times10^{-4}$, eigenvector initialisation; the $m\le8$ and $m\le12$ references differ by $\le3.4\%$ to $t=1000$). Along the trajectory $|v_{11}(\ys)|$ starts at $2.0\times10^{-4}$, peaks near $3.4\times10^{-4}$ around $t\approx500$ and decays to $\sim0.5\times10^{-4}$ at $t=1000$, while $|v_{02}(\ys)|$ peaks near $2.25\times10^{-4}$ around $t\approx600$ and decays to $\sim1.0\times10^{-4}$.
+
+\begin{table}[t]
+\centering
+\caption{Errors of C1 against the $m\le12$ reference, $45^\circ$, $\amp=2\times10^{-4}$, $t\le1000$. The mean-flow error is relative to the norm of the distortion and is therefore inflated when the distortion is small.}
+\label{tab:c1}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $v_{11}$, $t\le600$ & $v_{11}$ max & $v_{02}$ max & mean flow max \\
+\midrule
+C1, no lag correction & $\le10\%$ ($2.5\%$ to $t=500$) & $49\%$ ($t\approx800$) & $9.7\%$ & $22\%$ \\
+C1 with lag correction $\gamma$ & $\le2.3\%$ & $29\%$ ($t\approx700$--$900$) & $3.9\%$ & $4.8\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_c1.pdf}
+\caption{C1 against the $m\le12$ reference, $45^\circ$, $\amp=2\times10^{-4}$. Left: wave amplitude $|v_{11}(\ys)|$; right: streak amplitude $|v_{02}(\ys)|$. The lag correction removes most of the error in the growth and saturation phase; the remaining deviation (up to $29\%$ in $v_{11}$) occurs during the fast decay.}
+\label{fig:c1}
+\end{figure}
+
+The first-order lag correction removes most of the error through saturation (it reduces the overshoot of the peak of $|v_{11}(\ys)|$ from $\approx3.48\times10^{-4}$ to the reference value $\approx3.40\times10^{-4}$), but during the fast-decay phase ($t\approx700$--$900$) $v_{11}$ is off by up to $29\%$ while the streak amplitude and the mean flow stay within $4$--$5\%$. We tried to reduce it by updating the eigenvector (and hence $\gamma$) more often, every $5$ and every $2$ time units instead of every $10$. The acceptance rule was that both the amplitude and the mean flow must improve. The error in $v_{11}$ became $26.6\%$ and $37.5\%$ (from $29.4\%$), the mean-flow error $5.7\%$ and $13.1\%$ (from $4.8\%$), and the streak error $4.3\%$ and $5.4\%$ (from $3.9\%$). Neither variant is accepted, and two earlier variants (runs G3, G4 in the code package) were rejected by the same rule. We do not claim to know the cause of the decay-phase error; a higher-order lag term is the candidate, and it was not tested. C1 is not faster than the truncated Galerkin model (about $7$ minutes versus $1.5$ minutes to $t=1000$ for the Galerkin model on the rectangular grid, and $20$--$77$ minutes for M2); its value is structural, not computational.
+
+\section{Growth-rate budget}
+\label{sec:budget}
+
+\subsection{Decomposition}
+
+At a state taken from the converged reference we compute, by solving the eigenproblem of the wave chain, the growth rate $\lambda_{\mathrm{full}}$ on the full base ($\Ubar$ and streaks), $\lambda_U$ with the mean-flow distortion only, $\lambda_S$ with the streaks only, and $\lambda_0$ on $U_P$. Define $\Delta\lambda_X=\lambda_X-\lambda_0$. The instantaneous growth rate of the dressed state at the instantaneous eigenvector shape (no lag) is
+\begin{equation}
+\mathrm{Re}\,\mathcal G_{\rm fix}=\lambda_0+\dlfull+\nunl,\qquad \nunl=-\beta E_{11},
+\label{eq:budget}
+\end{equation}
+and the actual growth rate of the wave is $\mathrm{Re}\,\mathcal G_{\rm fix}+\mathrm{Re}\,\gamma$. The budget below concerns the three terms of \eqref{eq:budget}; the lag term is not part of it.
+with $E_{11}$ the energy of the fundamental, so that a Landau coefficient is $\beta=-\nunl/E_{11}$.
+
+\subsection{Results}
+
+Along the reference trajectory at $45^\circ$, $\amp=2\times10^{-4}$, the streak-induced shift $\Delta\lambda_S$ is positive and rises to a maximum of $+8.4\times10^{-3}$ around $t\approx720$, whereas the mean-flow shift $\Delta\lambda_U$ is negative and reaches a minimum of $-8.7\times10^{-3}$ around $t\approx650$. Because these two effects nearly cancel, the net shift $\dlfull$ remains modest: it rises slightly to $\approx+0.8\times10^{-3}$ around $t\approx280$, crosses zero near $t\approx460$--$500$, and falls to $-5.7\times10^{-3}$ near $t\approx900$. Throughout the entire trajectory the directly nonlinear term $\nunl$ stays $\le3.0\times10^{-5}$ (Figure~\ref{fig:budget}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_budget.pdf}
+\caption{Change of the linear growth rate of the wave caused by the base-flow distortion along the reference trajectory, $45^\circ$, $\amp=2\times10^{-4}$. The directly nonlinear term $\nunl$ is $\lesssim3\times10^{-5}$ throughout and is not visible at this scale. The two single effects are large and opposite; the net change is small and changes sign near $t\approx500$.}
+\label{fig:budget}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Growth-rate budget (maximum over the window). $\nunl$: direct nonlinear term; $\Delta\lambda_U,\Delta\lambda_S,\dlfull$: effect of mean-flow distortion, streaks, and both on the linear growth rate.}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$\theta$ & $\amp$ & $\max|\nunl|$ & $\max|\dlfull|$ & $\max|\Delta\lambda_U|$ & $\max|\Delta\lambda_S|$ & ratio$^{b}$ \\
+\midrule
+$30^\circ$ & $2\times10^{-4}$ & $1.2\times10^{-5}$ & $2.6\times10^{-3}$ & $4.4\times10^{-3}$ & $3.9\times10^{-3}$ & 0.5\% \\
+$30^\circ$ & $4\times10^{-4}$ & $1.7\times10^{-5}$ & $4.6\times10^{-3}$ & $8.8\times10^{-3}$ & $9.0\times10^{-3}$ & 0.4\% \\
+$45^\circ$ & $2\times10^{-4}$ & $3.0\times10^{-5}$ & $5.7\times10^{-3}$ & $8.7\times10^{-3}$ & $8.4\times10^{-3}$ & 0.5\% \\
+$45^\circ$ & $4\times10^{-4}$ & $1.2\times10^{-4}$ & $8.5\times10^{-3}$ & $2.1\times10^{-2}$ & $1.1\times10^{-2}$ & 1.4\% \\
+$60^\circ$ & $2\times10^{-4}$ & $7.5\times10^{-5}$ & $3.7\times10^{-3}$ & $8.4\times10^{-3}$ & $4.1\times10^{-3}$ & 2.0\% \\
+$60^\circ$ & $4\times10^{-4}$ ($t\le230$) & $1.3\times10^{-3}$ & $1.8\times10^{-2}$ & $2.6\times10^{-2}$ & $7.5\times10^{-3}$ & 7.2\% \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^{b}$ ratio $=\max|\nunl|/\max|\dlfull|$.
+\end{table}
+
+Three results hold in all 14 cases of Tables~\ref{tab:budget} and~\ref{tab:budget2}.
+
+\begin{table}[t]
+\centering
+\caption{Additional budget cases (same definitions as Table~\ref{tab:budget}). Each reference was computed with two spanwise truncations and the window ends before they differ by more than 2\% in $v_{11}$ or $v_{02}$ at $y^\ast$. The last two rows change $Re$ at $45^\circ$ with the streamwise wavenumber $K$ kept fixed; $Re\cos\theta$ is then $6010$ and $7990$ instead of $6717.5$.}
+\label{tab:budget2}
+\small
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+$\theta$ & $Re$ & $\amp$ & window & $\max|\nunl|$ & $\max|\dlfull|$ & ratio & $\Delta\lambda_U<0$ \\
+\midrule
+$30^\circ$ & 7756.7 & $1\times10^{-4}$ & $t\le1000$ & $7.5\times10^{-6}$ & $2.6\times10^{-4}$ & 2.9\% & all \\
+$30^\circ$ & 7756.7 & $3\times10^{-4}$ & $t\le700$ & $1.3\times10^{-5}$ & $2.6\times10^{-3}$ & 0.5\% & all \\
+$45^\circ$ & 9500 & $1\times10^{-4}$ & $t\le1000$ & $3.4\times10^{-5}$ & $1.1\times10^{-3}$ & 2.9\% & all \\
+$45^\circ$ & 9500 & $3\times10^{-4}$ & $t\le480$ & $5.3\times10^{-5}$ & $5.4\times10^{-3}$ & 1.0\% & all \\
+$60^\circ$ & 13435 & $1\times10^{-4}$ & $t\le920$ & $6.5\times10^{-5}$ & $1.3\times10^{-3}$ & 4.9\% & all \\
+$60^\circ$ & 13435 & $3\times10^{-4}$ & $t\le310$ & $2.8\times10^{-4}$ & $1.0\times10^{-2}$ & 2.7\% & all \\
+$45^\circ$ & 8500 & $2\times10^{-4}$ & $t\le800$ & $2.7\times10^{-5}$ & $1.0\times10^{-3}$ & 2.6\% & all \\
+$45^\circ$ & 11300 & $2\times10^{-4}$ & $t\le440$ & $6.4\times10^{-5}$ & $3.6\times10^{-3}$ & 1.8\% & all \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item The direct nonlinear term is $0.4$--$4.9\%$ of the base-induced change of the growth rate (and $7.2\%$ in the single $60^\circ$, $\amp=4\times10^{-4}$ case, which has a short window and a weak wave). Saturation and decay of the wave occur through the modification of the base flow, not through a direct $|A|^2A$ term.
+\item The mean-flow distortion is stabilising at every sampled time in all 14 cases. The streaks are destabilising at $91$--$100\%$ of the sampled times in 12 cases; in the two short $60^\circ$ windows ($\amp=3\times10^{-4}$ and $4\times10^{-4}$) they are destabilising at only $61\%$ and $57\%$ of the sampled times, i.e.\ both effects stabilise there for part of the window. At the time of the largest mean-flow effect the net change is $30$--$68\%$ of the mean-flow effect alone.
+\item The coefficient $\beta=-\nunl/E_{11}$ varies strongly with angle and time ($5$--$18$ at $30^\circ$; $11$--$53$ at $60^\circ$, with sign changes when the wave is weak), so it is not a constant of the configuration.
+\end{enumerate}
+
+\subsection{The cubic coefficient at a frozen base}
+
+To separate the cubic coefficient from the history of the flow, we also measured it \emph{at a prescribed base} by superposing the leading eigenmode at several amplitudes ($10^{-4}$--$10^{-3}$) on a base taken from the reference ($\Ubar=U_P+\lambda_b\,\Delta\Ubar_{\mathrm{ref}}$, streaks scaled by $\mu_b$; $45^\circ$, states at $t=200,400,600$; $48$ bases) and solving for the slaved harmonics. The results are:
+\begin{itemize}
+\item At a fixed base the coefficient $\beta_E$ is independent of the wave amplitude to within the precision of the computation (the difference between $10^{-4}$ and $10^{-3}$ is $0.0$ at the printed precision in all cases): the wave enstrophy is not the quantity that modulates it.
+\item On the unperturbed base, $\beta=23.4$; frozen-base measurements on the unperturbed base at the other angles gave $\approx8.6$ at $30^\circ$ and $27.5$--$32$ at $60^\circ$ (earlier runs, not repeated for this paper).
+\item Streaks reduce $\beta$ markedly (for the base at $t=400$ with streak energies $1.3\times10^{-4},\,5.4\times10^{-4},\,1.2\times10^{-3}$: $\beta=20.3,\,18.2,\,15.5$); distortion of the mean flow alone raises it slightly ($23.4\to24.6$).
+\item On the $32$ bases from $t\le400$, $\beta\approx22.4-234\sqrt{E_{\mathrm{str}}}+40\sqrt{\Omega_U}$ with $R^2=0.91$, where $E_{\mathrm{str}}$ is the energy of the streak modes and $\Omega_U=\int(\partial_y\Delta\Ubar)^2\,\dd y$ the enstrophy of the mean-flow distortion, and maximum error $1.3$; over all $48$ bases $R^2\le0.14$ (the bases from $t=600$ show non-monotonic behaviour, probably near-resonance of a harmonic). The fit has three free parameters on $32$ bases and was not cross-validated. No single scalar functional of the base captured $\beta$ over the whole set.
+\end{itemize}
+Taken together with Table~\ref{tab:budget}, a closure $\betaeff=\beta_0+\betaVS|\omega|^2$ multiplying $|A|^2A$ would modify a term that is a small fraction of the growth-rate budget in this configuration, so it cannot be the mechanism of saturation here.
+
+\section{A perturbative response kernel}
+\label{sec:kernel}
+
+\subsection{Statement}
+
+Expanding about the Poiseuille chain, $\Jac=\Jac_0+\Jac_1$ with $\Jac_1$ the contribution of $(\Ubar-U_P,\mathbf{s})$,
+\begin{equation}
+\Delta\lambda\;\approx\;\lvec_0^{\!\top}\Jac_1\rvec_0\;+\;\lvec_0^{\!\top}\Jac_1\mathcal{Q}\,\Jac_1\rvec_0 ,\qquad
+\mathcal{Q}=\big(\lambda_0-\Jac_0+\rvec_0\lvec_0^{\!\top}\big)^{-1}\,(\mathbb{1}-\rvec_0\lvec_0^{\!\top}).
+\end{equation}
+Each term requires one to three evaluations of the nonlinear operator (not a $520\times520$ eigenproblem; $520=4$ modes $\times$ $2$ fields $\times$ $65$ nodes). The first-order term is linear in the mean-flow distortion: scaling the distortion by a factor between $0.1$ and $1$ changes the response per unit scale by $<1\%$ at $t=300$, $3\%$ at $t=400$, $13\%$ at $t=600$ and $16\%$ at $t=800$ ($45^\circ$, $\amp=2\times10^{-4}$), and the effect is not quadratic in the amplitude of the distortion ($R^2=0.58$ for a fit linear in the enstrophy against $0.93$ for the square root).
+
+\subsection{Accuracy}
+
+At $45^\circ$, $\amp=2\times10^{-4}$ the first- plus second-order estimate reproduces the mean-flow effect to $\le5\%$ for $t\le600$ and the streak effect to $\le4\%$ for $t\le400$ (deteriorating to $25\%$ at $t=600$); the combined effect is accurate to about $3\times10^{-5}$ for $t\le200$ but with errors of $0.2$--$1.3\times10^{-3}$ at $t=300$--$500$, comparable to the growth rate itself, because the two large opposite contributions nearly cancel.
+
+Table~\ref{tab:kernel} reports the same test at $\amp=4\times10^{-4}$ at the three angles. The accuracy depends strongly on the size of the base distortion.
+
+\begin{table}[t]
+\centering
+\caption{Maximum error of the first-plus-second-order perturbation estimate of $\Delta\lambda$ against the full eigenvalue, $\amp=4\times10^{-4}$, as a percentage of the larger of the two single effects in the case (so that the three columns share a scale).}
+\label{tab:kernel}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\theta$ & window & mean flow only & streaks only & both \\
+\midrule
+$30^\circ$ & $t\le1200$ & 2\% & 24\% & 29\% \\
+$45^\circ$ & $t\le600$ & 11\% & 39\% & 91\% \\
+$60^\circ$ & $t\le230$ & 41\% & 75\% & 171\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only the early window is accurate to within $10\%$ of the larger single effect (until $t\approx120$ at $60^\circ$, $t=150$ at $45^\circ$, and $t=100$--$300$ at $30^\circ$). The kernel therefore explains the structure of the budget --- the mean-flow part is linear and the streak part presumably has a first-order contribution from the $(0,2)$ mode, which by the product rule couples $(1,1)$ to its own mirror $(1,-1)$ (we did not isolate this contribution separately) --- but it is not a closed model for the growth rate beyond small base distortion. Figure~\ref{fig:kernel} compares the approximation with the exact eigenvalue shift. A third-order expansion would require cross interactions between the mean flow and several streak modes and sidebands, approaching the complexity of the eigenproblem itself; we did not pursue it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_kernel.pdf}
+\caption{Change of the growth rate caused by the full base distortion at $\amp=4\times10^{-4}$: exact (eigenproblem), first-order and first-plus-second-order perturbation estimates. The estimates follow the exact value early and then fail, most strongly at $60^\circ$.}
+\label{fig:kernel}
+\end{figure}
+
+\section{What was not tested}
+\label{sec:limits}
+
+We separate what was measured from what was not.
+\begin{description}
+\item[Measured.] Reference convergence and agreement windows for $\theta\in\{30^\circ,45^\circ,60^\circ\}$ at the amplitudes in Table~\ref{tab:range}; closure errors inside those windows; the growth-rate budget in the six cases of Table~\ref{tab:budget}; the frozen-base cubic coefficient at $45^\circ$; the explicit closure C1 and the perturbative kernel at $45^\circ$, $\amp=2\times10^{-4}$, and the kernel accuracy at $\amp=4\times10^{-4}$ at the three angles.
+\item[Not measured.] Comparison of the \emph{oblique three-dimensional} nonlinear stage with an independent code or published results (only the linear neutral point and the two-dimensional Landau coefficient, Section~\ref{sec:ref}, were benchmarked); C1 at $30^\circ$ and $60^\circ$ or at $\amp>2\times10^{-4}$; any closed simulation using a simple fitted formula for $\Delta\lambda$ instead of solving the eigenproblem (the error estimates in Section~\ref{sec:kernel} indicate it would be too inaccurate); other Reynolds numbers at fixed $\theta$ in the budget analysis; initial conditions other than a single eigenmode; streamwise harmonics $n>2$; $\amp\ge5\times10^{-4}$ beyond the window $t\le160$ at $60^\circ$; $30^\circ$ beyond $\amp=4\times10^{-4}$.
+\item[Caveats.] The agreement windows are defined by two truncations of the same Galerkin family, not by an independent code; the independent steady solver of Section~\ref{sec:ref} covers only the two-dimensional Landau coefficient. Some references used for the budget (Table~\ref{tab:budget}) are $m\le8$/$12$ truncations with eigenvector initialisation whose convergence against $m\le28$ was verified only in the cases of Section~\ref{sec:ref}. The $30^\circ$ cases do not reach a strongly nonlinear stage (maximum mean-flow distortion $\le1.6\%$), so they are easier tests of the closures than the $60^\circ$ cases at the same amplitude.
+\end{description}
+No statement about regularity of the Navier--Stokes equations follows from these computations, and none is made.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item In the 14 cases analysed, the growth rate of the wave along its trajectory is changed mainly by two nearly cancelling effects of the base flow on the linear growth rate --- stabilising mean-flow distortion and destabilising streaks --- which exceed the direct cubic term by roughly one to two orders of magnitude. In these cases a coefficient of the form $\beta_0+\betaVS|\omega|^2$ on $|A|^2A$ is not supported as the controlling term. The budget is a decomposition at given states, not a proof of what causes saturation, and it was tested only at the three angles and amplitudes listed (Table~\ref{tab:budget}).
+\item For the oblique pair in plane Poiseuille flow, a Galerkin truncation with streamwise harmonics $n\le2$ and spanwise modes $m\le M$, $M\beta\approx6$--$7$, is a converged reference; the windows in which two references agree must be reported with every comparison, because at larger amplitudes they are short.
+\item A reduced model with dynamic sidebands and quasi-steady harmonics $(2,0),(2,2),(2,4)$ reproduces the reference to a few per cent while the wave is strong (up to $21\%$ in the weak decay phase) for $\amp\le3\times10^{-4}$ at the three angles; $\amp=4\times10^{-4}$ is marginal, and $\amp=5\times10^{-4}$ fails at $60^\circ$ after $t\approx140$, apparently because the harmonics $(2,6),(2,8)$ are missing.
+\item The effect of the base on the growth rate is linear in the mean-flow distortion and has a linear contribution from the $(0,2)$ streak mode; a perturbative kernel captures this for small distortion, but is not an accurate closure for larger distortion.
+\item Open items: higher-order lag and response terms; the regime $\amp\ge5\times10^{-4}$, which requires $(2,6),(2,8)$ and a better-converged reference; other Reynolds numbers and initial conditions; a test of the structure in boundary layers, where a different base flow applies.
+\end{enumerate}
+
+\section*{Code and data availability}
+All programs used for the reported results, together with \code{README.md}, are provided as an archive (Appendix~\ref{app:code} maps each script to the section it supports). Large intermediate data (pickled trajectories, about $0.7$\,GB) are not included and are regenerated by the scripts; the reference trajectories behind every table can be regenerated with the commands in Appendix~\ref{app:repro}. The code is also available in the public repository \repourl.
+
+\appendix
+\input{sections/app_kernel}
+\input{sections/app_alg}
+\input{sections/app_code}
+
+\begin{thebibliography}{9}
+\bibitem{Squire1933} H.~B. Squire, On the stability for three-dimensional disturbances of viscous fluid flow between parallel walls, \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{142}, 621--628 (1933).
+\bibitem{Stuart1960} J.~T. Stuart, On the non-linear mechanics of wave disturbances in stable and unstable parallel flows. Part~1. The basic behaviour in plane Poiseuille flow, \emph{J.\ Fluid Mech.} \textbf{9}, 353--370 (1960).
+\bibitem{Watson1960} J.~Watson, On the non-linear mechanics of wave disturbances in stable and unstable parallel flows. Part~2. The development of a solution for plane Poiseuille flow and for plane Couette flow, \emph{J.\ Fluid Mech.} \textbf{9}, 371--389 (1960).
+\bibitem{Herbert1988} T.~Herbert, Secondary instability of boundary layers, \emph{Annu.\ Rev.\ Fluid Mech.} \textbf{20}, 487--526 (1988).
+\bibitem{HaganPriede} J.~Hagan and J.~Priede, Weakly nonlinear stability analysis of MHD channel flow using an efficient numerical approach, arXiv:1209.2409 (values for $\mathrm{Ha}=0$ quoted from Fujimura, \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{453}, 181 (1997) and earlier work).
+\bibitem{SenVenkateswarlu1983} P.~K. Sen and D.~Venkateswarlu, On the stability of plane Poiseuille flow to finite-amplitude disturbances, considering the higher-order Landau coefficients, \emph{J.\ Fluid Mech.} \textbf{133}, 179--206 (1983).
+\bibitem{Landau1944} L.~D. Landau, On the problem of turbulence, \emph{C.\ R.\ (Dokl.)\ Acad.\ Sci.\ URSS} \textbf{44}, 311 (1944) [Russian original: \emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{44}, 339--342 (1944)].
+\bibitem{StewartsonStuart1971} K.~Stewartson and J.~T. Stuart, A non-linear instability theory for a wave system in plane Poiseuille flow, \emph{J.\ Fluid Mech.} \textbf{48}, 529--545 (1971).
+\bibitem{SchmidHenningson1992} P.~J. Schmid and D.~S. Henningson, A new mechanism for rapid transition involving a pair of oblique waves, \emph{Phys.\ Fluids A} \textbf{4}, 1986--1989 (1992).
+\bibitem{Trefethen1993} L.~N. Trefethen, A.~E. Trefethen, S.~C. Reddy and T.~A. Driscoll, Hydrodynamic stability without eigenvalues, \emph{Science} \textbf{261}, 578--584 (1993).
+\bibitem{SchmidHenningson2001} P.~J. Schmid and D.~S. Henningson, \emph{Stability and Transition in Shear Flows}, Springer (2001).
+\bibitem{Waleffe1997} F.~Waleffe, On a self-sustaining process in shear flows, \emph{Phys.\ Fluids} \textbf{9}, 883--900 (1997).
+\bibitem{HallSmith1991} P.~Hall and F.~T. Smith, On strongly nonlinear vortex/wave interactions in boundary-layer transition, \emph{J.\ Fluid Mech.} \textbf{227}, 641--666 (1991).
+\bibitem{Reddy1998} S.~C. Reddy, P.~J. Schmid, J.~S. Baggett and D.~S. Henningson, On stability of streamwise streaks and transition thresholds in plane channel flows, \emph{J.\ Fluid Mech.} \textbf{365}, 269--303 (1998).
+\end{thebibliography}
+
+\end{document}

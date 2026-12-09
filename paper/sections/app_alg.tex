@@ -1,0 +1,35 @@
+\section{Algorithm listings}
+\label{app:alg}
+
+\paragraph{A. Reference with agreement window.}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Fix $\theta$, set $\Rey=6717.5/\cos\theta$, $\alpha=K\cos\theta$, $\beta=K\sin\theta$. Choose $M_1<M_2$ with $M_1\beta\approx6$--$7$.
+\item Solve the Orr--Sommerfeld--Squire eigenproblem for the $(1,1)$ mode on $\UP$; set $(v_{11},\eta_{11})$ to the eigenvector scaled so that $|v_{11}(\ys)|=\amp$.
+\item Choose $N_x\ge3n_{\max}+1$, $N_z\ge3m_{\max}+1$ (independently). March with Crank--Nicolson (viscous) and Adams--Bashforth (nonlinear), $\Delta t=0.05$, pseudo-spectral products; save $(v_{nm},\eta_{nm})$ periodically.
+\item Repeat for $M_2$. Compute $t_{\mathrm{agree}}=\max\{t:\ |v_{11}^{(1)}-v_{11}^{(2)}|/|v_{11}^{(2)}|\le0.02$ and the same for $v_{02}$ on $[0,t]\}$.
+\item Report all later comparisons only for $t\le t_{\mathrm{agree}}$.
+\end{enumerate}
+
+\paragraph{B. Closure M2/M3 step.}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Given dynamic modes $X^{k}$, find the slaved harmonics $H^{k}$ as the solution of the quasi-steady equations in the frame of frequency $\omega_{11}$: $0=\mathcal F_H(X^k,H)-\ii\,n\,\omega_{11}H$, linearised with a probed Jacobian and solved as a real-linear system.
+\item Advance the dynamic modes one step with the dressed nonlinear term.
+\item Variants: M4 ($(2,0)$ dynamic), N2 (no slaving), M (all harmonics slaved), N0 (no harmonics).
+\end{enumerate}
+
+\paragraph{C. Closure C1.}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Every $10$ time units: build the wave-chain operator on the current base $(\Ubar,\streak)$; compute $\lambda,\rvec,\lvec$ (continuation from the previous eigenpair); normalise $\varphi_{11}(\ys)=1$.
+\item Estimate $\gamma=-\lvec^{\!\top}\Delta\rvec/\Delta t$ from the change of $\rvec$ between successive solves.
+\item Compute $\nunl$ from the dressed state with slaved harmonics.
+\item Advance $a$ by Eq.~\eqref{eq:E1}, and $\Ubar,\streak$ by Eq.~\eqref{eq:E2} with the Reynolds-stress force of $a\rvec$ (time step $1$--$2$).
+\end{enumerate}
+
+\paragraph{D. Growth-rate budget.}
+For states $t_k$ from the reference: solve the wave-chain eigenproblem on (i) $\UP$, (ii) $\UP+\dU$, (iii) $\UP$ with streaks, (iv) full base; record $\lambda_0$, $\Delta\lambda_U$, $\Delta\lambda_S$, $\dlfull$; compute $\nunl=\mathrm{Re}\,\mathcal G-\lambda_{\mathrm{full}}-\mathrm{lag}$ from the reference growth rate.
+
+\paragraph{E. Frozen-base cubic coefficient.}
+Build the base $\Ubar=\UP+\lambda_b\,\dU_{\mathrm{ref}}$ with streaks scaled by $\mu_b$; for each amplitude in $\{10^{-4},\dots,10^{-3}\}$ superpose the leading eigenmode, solve for the slaved harmonics, evaluate the nonlinear growth-rate shift and divide by $E_{11}$.
+
+\paragraph{F. Perturbative kernel.}
+Compute $(\lambda_0,\rvec_0,\lvec_0)$ once; for each state form $\Jac_1\rvec_0$ (one operator application), $\mathcal Q\Jac_1\rvec_0$ (one linear solve), and evaluate Eq.~\eqref{eq:dl2}.

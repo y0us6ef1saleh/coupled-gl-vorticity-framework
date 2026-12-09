@@ -1,0 +1,54 @@
+=== Turbine-blade-like concave pressure side (illustrative) ===
+
+Concave wall: s/c  Ue/Uref  Re_theta  H(=d*/th)  G_theta  | per spanwise wavelength lambda_z/c: G/Gc  gamma*delta*  
+  s/c=0.004 Ue=1.012 Re_th=    29 H=2.59 G_th=  0.316 | lz=0.004:G/Gc=0.84,gam=-0.0002  lz=0.008:G/Gc=0.95,gam=-0.0000  lz=0.016:G/Gc=0.81,gam=-0.0000  lz=0.032:G/Gc=nan,gam=nan
+  s/c=0.032 Ue=1.096 Re_th=    80 H=2.45 G_th=  1.367 | lz=0.004:G/Gc=2.29,gam=0.0051  lz=0.008:G/Gc=3.23,gam=0.0032  lz=0.016:G/Gc=3.83,gam=0.0014  lz=0.032:G/Gc=3.60,gam=0.0005
+  s/c=0.061 Ue=1.179 Re_th=   106 H=2.38 G_th=  2.016 | lz=0.004:G/Gc=2.86,gam=0.0079  lz=0.008:G/Gc=4.32,gam=0.0053  lz=0.016:G/Gc=5.37,gam=0.0026  lz=0.032:G/Gc=5.51,gam=0.0010
+  s/c=0.089 Ue=1.259 Re_th=   126 H=2.34 G_th=  2.524 | lz=0.004:G/Gc=3.25,gam=0.0097  lz=0.008:G/Gc=5.11,gam=0.0067  lz=0.016:G/Gc=6.51,gam=0.0035  lz=0.032:G/Gc=6.94,gam=0.0014
+  s/c=0.117 Ue=1.335 Re_th=   143 H=2.32 G_th=  2.965 | lz=0.004:G/Gc=3.57,gam=0.0110  lz=0.008:G/Gc=5.77,gam=0.0077  lz=0.016:G/Gc=7.49,gam=0.0041  lz=0.032:G/Gc=8.18,gam=0.0018
+  s/c=0.145 Ue=1.405 Re_th=   159 H=2.31 G_th=  3.376 | lz=0.004:G/Gc=3.86,gam=0.0122  lz=0.008:G/Gc=6.37,gam=0.0086  lz=0.016:G/Gc=8.40,gam=0.0047  lz=0.032:G/Gc=9.32,gam=0.0021
+  s/c=0.174 Ue=1.470 Re_th=   174 H=2.31 G_th=  3.777 | lz=0.004:G/Gc=4.14,gam=0.0133  lz=0.008:G/Gc=6.95,gam=0.0095  lz=0.016:G/Gc=9.27,gam=0.0053  lz=0.032:G/Gc=10.43,gam=0.0024
+  s/c=0.202 Ue=1.528 Re_th=   188 H=2.31 G_th=  4.179 | lz=0.004:G/Gc=4.40,gam=0.0144  lz=0.008:G/Gc=7.51,gam=0.0103  lz=0.016:G/Gc=10.13,gam=0.0059  lz=0.032:G/Gc=11.54,gam=0.0027
+  s/c=0.230 Ue=1.581 Re_th=   203 H=2.31 G_th=  4.589 | lz=0.004:G/Gc=4.65,gam=0.0155  lz=0.008:G/Gc=8.06,gam=0.0112  lz=0.016:G/Gc=11.00,gam=0.0065  lz=0.032:G/Gc=12.67,gam=0.0031
+  s/c=0.259 Ue=1.627 Re_th=   217 H=2.32 G_th=  5.012 | lz=0.004:G/Gc=4.89,gam=0.0167  lz=0.008:G/Gc=8.61,gam=0.0122  lz=0.016:G/Gc=11.87,gam=0.0072  lz=0.032:G/Gc=13.82,gam=0.0035
+  s/c=0.287 Ue=1.668 Re_th=   231 H=2.33 G_th=  5.449 | lz=0.004:G/Gc=5.11,gam=0.0179  lz=0.008:G/Gc=9.15,gam=0.0132  lz=0.016:G/Gc=12.76,gam=0.0079  lz=0.032:G/Gc=15.00,gam=0.0039
+  s/c=0.315 Ue=1.704 Re_th=   246 H=2.34 G_th=  5.902 | lz=0.004:G/Gc=5.33,gam=0.0192  lz=0.008:G/Gc=9.68,gam=0.0142  lz=0.016:G/Gc=13.66,gam=0.0086  lz=0.032:G/Gc=16.20,gam=0.0043
+  s/c=0.343 Ue=1.734 Re_th=   260 H=2.35 G_th=  6.370 | lz=0.004:G/Gc=5.53,gam=0.0205  lz=0.008:G/Gc=10.21,gam=0.0153  lz=0.016:G/Gc=14.57,gam=0.0094  lz=0.032:G/Gc=17.44,gam=0.0048
+  s/c=0.372 Ue=1.761 Re_th=   274 H=2.36 G_th=  6.855 | lz=0.004:G/Gc=5.71,gam=0.0219  lz=0.008:G/Gc=10.73,gam=0.0165  lz=0.016:G/Gc=15.49,gam=0.0102  lz=0.032:G/Gc=18.69,gam=0.0053
+  s/c=0.400 Ue=1.783 Re_th=   289 H=2.37 G_th=  7.354 | lz=0.004:G/Gc=5.89,gam=0.0233  lz=0.008:G/Gc=11.23,gam=0.0177  lz=0.016:G/Gc=16.41,gam=0.0111  lz=0.032:G/Gc=19.96,gam=0.0059
+  s/c=0.428 Ue=1.802 Re_th=   303 H=2.39 G_th=  7.866 | lz=0.004:G/Gc=6.05,gam=0.0247  lz=0.008:G/Gc=11.73,gam=0.0189  lz=0.016:G/Gc=17.34,gam=0.0120  lz=0.032:G/Gc=21.26,gam=0.0065
+  s/c=0.457 Ue=1.818 Re_th=   317 H=2.40 G_th=  8.391 | lz=0.004:G/Gc=6.19,gam=0.0261  lz=0.008:G/Gc=12.20,gam=0.0202  lz=0.016:G/Gc=18.26,gam=0.0130  lz=0.032:G/Gc=22.56,gam=0.0071
+  s/c=0.485 Ue=1.832 Re_th=   332 H=2.41 G_th=  8.926 | lz=0.004:G/Gc=6.32,gam=0.0276  lz=0.008:G/Gc=12.66,gam=0.0214  lz=0.016:G/Gc=19.18,gam=0.0140  lz=0.032:G/Gc=23.88,gam=0.0077
+  s/c=0.513 Ue=1.843 Re_th=   346 H=2.42 G_th=  9.470 | lz=0.004:G/Gc=6.44,gam=0.0290  lz=0.008:G/Gc=13.10,gam=0.0227  lz=0.016:G/Gc=20.09,gam=0.0150  lz=0.032:G/Gc=25.20,gam=0.0084
+  s/c=0.541 Ue=1.853 Re_th=   360 H=2.43 G_th= 10.022 | lz=0.004:G/Gc=6.55,gam=0.0305  lz=0.008:G/Gc=13.53,gam=0.0240  lz=0.016:G/Gc=20.99,gam=0.0160  lz=0.032:G/Gc=26.52,gam=0.0091
+  s/c=0.570 Ue=1.861 Re_th=   373 H=2.44 G_th= 10.581 | lz=0.004:G/Gc=6.64,gam=0.0319  lz=0.008:G/Gc=13.93,gam=0.0253  lz=0.016:G/Gc=21.87,gam=0.0170  lz=0.032:G/Gc=27.85,gam=0.0098
+  s/c=0.598 Ue=1.867 Re_th=   387 H=2.46 G_th= 11.144 | lz=0.004:G/Gc=6.73,gam=0.0334  lz=0.008:G/Gc=14.31,gam=0.0266  lz=0.016:G/Gc=22.73,gam=0.0180  lz=0.032:G/Gc=29.16,gam=0.0105
+  s/c=0.626 Ue=1.873 Re_th=   400 H=2.47 G_th= 11.712 | lz=0.004:G/Gc=6.80,gam=0.0348  lz=0.008:G/Gc=14.68,gam=0.0279  lz=0.016:G/Gc=23.58,gam=0.0190  lz=0.032:G/Gc=30.46,gam=0.0113
+  s/c=0.655 Ue=1.877 Re_th=   414 H=2.48 G_th= 12.281 | lz=0.004:G/Gc=6.87,gam=0.0362  lz=0.008:G/Gc=15.02,gam=0.0292  lz=0.016:G/Gc=24.41,gam=0.0200  lz=0.032:G/Gc=31.77,gam=0.0120
+  s/c=0.683 Ue=1.881 Re_th=   427 H=2.48 G_th= 12.853 | lz=0.004:G/Gc=6.92,gam=0.0376  lz=0.008:G/Gc=15.35,gam=0.0305  lz=0.016:G/Gc=25.22,gam=0.0210  lz=0.032:G/Gc=33.05,gam=0.0127
+  s/c=0.711 Ue=1.884 Re_th=   440 H=2.49 G_th= 13.425 | lz=0.004:G/Gc=6.97,gam=0.0389  lz=0.008:G/Gc=15.65,gam=0.0317  lz=0.016:G/Gc=26.01,gam=0.0220  lz=0.032:G/Gc=34.32,gam=0.0134
+  s/c=0.739 Ue=1.887 Re_th=   452 H=2.50 G_th= 13.997 | lz=0.004:G/Gc=7.01,gam=0.0402  lz=0.008:G/Gc=15.94,gam=0.0329  lz=0.016:G/Gc=26.77,gam=0.0230  lz=0.032:G/Gc=35.57,gam=0.0142
+  s/c=0.768 Ue=1.889 Re_th=   465 H=2.51 G_th= 14.568 | lz=0.004:G/Gc=7.05,gam=0.0415  lz=0.008:G/Gc=16.21,gam=0.0341  lz=0.016:G/Gc=27.51,gam=0.0239  lz=0.032:G/Gc=36.80,gam=0.0149
+  s/c=0.796 Ue=1.891 Re_th=   477 H=2.52 G_th= 15.137 | lz=0.004:G/Gc=7.08,gam=0.0428  lz=0.008:G/Gc=16.47,gam=0.0353  lz=0.016:G/Gc=28.23,gam=0.0249  lz=0.032:G/Gc=38.02,gam=0.0156
+  s/c=0.824 Ue=1.893 Re_th=   489 H=2.52 G_th= 15.704 | lz=0.004:G/Gc=7.10,gam=0.0440  lz=0.008:G/Gc=16.71,gam=0.0365  lz=0.016:G/Gc=28.92,gam=0.0258  lz=0.032:G/Gc=39.20,gam=0.0163
+  s/c=0.853 Ue=1.894 Re_th=   500 H=2.53 G_th= 16.269 | lz=0.004:G/Gc=7.12,gam=0.0452  lz=0.008:G/Gc=16.93,gam=0.0376  lz=0.016:G/Gc=29.59,gam=0.0267  lz=0.032:G/Gc=40.37,gam=0.0169
+  s/c=0.881 Ue=1.895 Re_th=   512 H=2.53 G_th= 16.831 | lz=0.004:G/Gc=7.14,gam=0.0464  lz=0.008:G/Gc=17.14,gam=0.0387  lz=0.016:G/Gc=30.24,gam=0.0276  lz=0.032:G/Gc=41.52,gam=0.0176
+Integrated local N_G per lambda_z/c: 0.004: 25.12, 0.008: 19.40, 0.016: 12.47, 0.032: 6.92
+Non-similar march lz/c=0.004: ln(amplitude gain from s/c=0.004) at s/c = 0.00:[0.00/0.00/0.00], 0.18:[3.39/4.27/1.09], 0.36:[8.37/9.23/6.10], 0.54:[14.09/14.96/11.82], 0.72:[20.17/21.04/17.91], 0.90:[26.25/27.12/23.99]   (three initial vortices; spread = non-uniqueness)
+Non-similar march lz/c=0.008: ln(amplitude gain from s/c=0.004) at s/c = 0.00:[0.00/0.00/0.00], 0.18:[2.78/3.39/1.13], 0.36:[6.44/7.01/4.85], 0.54:[10.84/11.41/9.25], 0.72:[15.72/16.28/14.12], 0.90:[20.73/21.30/19.14]   (three initial vortices; spread = non-uniqueness)
+Non-similar march lz/c=0.016: ln(amplitude gain from s/c=0.004) at s/c = 0.00:[0.00/0.00/0.00], 0.18:[1.79/2.16/0.71], 0.36:[4.07/4.32/3.03], 0.54:[6.91/7.14/5.90], 0.72:[10.23/10.46/9.22], 0.90:[13.76/13.99/12.75]   (three initial vortices; spread = non-uniqueness)
+Non-similar march lz/c=0.032: ln(amplitude gain from s/c=0.004) at s/c = 0.00:[0.00/0.00/0.00], 0.18:[0.85/1.10/0.13], 0.36:[2.19/2.24/1.37], 0.54:[3.83/3.80/3.08], 0.72:[5.83/5.78/5.11], 0.90:[8.06/8.00/7.34]   (three initial vortices; spread = non-uniqueness)
+Saturation (frozen FS, parametric) s/c=0.513 lz/c=0.004 G/Gc=6.44: not computed: G^2/Gc^2=42 exceeds the tested range (<=10); local nonlinear marches were verified only up to there
+Saturation (frozen FS, parametric) s/c=0.513 lz/c=0.008 G/Gc=13.10: not computed: G^2/Gc^2=172 exceeds the tested range (<=10); local nonlinear marches were verified only up to there
+Saturation (frozen FS, parametric) s/c=0.513 lz/c=0.016 G/Gc=20.09: not computed: G^2/Gc^2=404 exceeds the tested range (<=10); local nonlinear marches were verified only up to there
+Saturation (frozen FS, parametric) s/c=0.513 lz/c=0.032 G/Gc=25.20: not computed: G^2/Gc^2=635 exceeds the tested range (<=10); local nonlinear marches were verified only up to there
+
+WARNINGS:
+  - Inviscid panel-method Ue and a laminar boundary layer; no free-stream turbulence, roughness, compressibility, or separation-bubble physics.
+  - N-factor values are indicators; the transition N_crit must come from the user's own facility/experiment calibration.
+  - G/G_c (= sqrt of the ratio of Goertler numbers squared, i.e. G_theta/G_theta,c at the same wavelength) > 1 means locally supercritical (parallel-flow criterion).  The Goertler growth in a growing boundary layer is NOT unique: it depends on the initial (receptivity) disturbance (Hall 1983; RESULTS section 22.4 found a factor ~13 spread in amplitude for weakly supercritical G).  N_G_local (local frozen-profile growth integrated along s) is an indicator, not a transition prediction: against the non-similar march it matched within 1-6% over s/c 0.43-0.80 of the strongly curved blade example but was LOWER than the marched gain by up to a factor ~2-3 in the early, weakly supercritical part of the mild example (RESULTS 28), so it is not an upper bound.
+  - Verified building blocks: Taylor-Couette Ta_c 3389.9 vs 3390; Rayleigh-Benard analogue 1707.7618 vs 1707.762; Smith (1955) neutral values within ~10% for A>=3 (assumes his delta = delta*; 28-57% off at small A).
+  - Non-similar march (only if 'non_similar_march': true): linear boundary-region march on the actual numerical boundary layer with varying curvature; verified against the similarity march (1e-4, Ue=1) and against the local N_G. Amplitude measure is sqrt of the energy of (u,v,w); NOT an N factor for transition (no receptivity/initial amplitude).
+  - Saturation estimate (only if 'saturation_at_s_over_c' is given): Landau coefficients beta0, beta2 from nonlinear marches on a locally equivalent FROZEN Falkner-Skan profile (matched H, lambda*delta*, G^2/Gc^2; reference Re0=100; accelerating/zero gradient only; no rotation). Parametric indicator, NOT universal: A_sat is flagged valid only if A<=0.15 (the Landau form overshoots the true saturation beyond that, RESULTS 24: Landau 0.352 vs full march 0.205). No published nonlinear Goertler benchmark has been compared.
+  - Where a wavelength is flagged Coriolis-unstable the flow is unstable even without wall curvature (rotation parameter Rh = Re_delta*^2 Omega delta*/Ue above ~3, RESULTS 21.4): G/G_c is then not defined (NaN) and gamma includes the Coriolis effect.
+  - Rotation is the Coriolis effect on the 3-D streamwise-vortex problem only; 2-D TS waves are unchanged by rotation.

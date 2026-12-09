@@ -1,0 +1,13 @@
+\section{Algorithms in brief}
+\label{sec:alg}
+
+The numerical procedures behind Sections~\ref{sec:ref}--\ref{sec:kernel} are summarised here; step-by-step listings are in Appendix~\ref{app:alg}, and the script that implements each is in Appendix~\ref{app:code}.
+
+\begin{itemize}
+\item \textbf{Reference (Galerkin).} Time-march the $(v,\eta)$ system for all modes $n\le2$, $m\le M$, from the eigenvector initial condition, on a rectangular dealiased grid; run two truncations $M_1<M_2$ and compute the agreement window (Section~\ref{sec:form}).
+\item \textbf{Closures M2/M3.} Same solver restricted to the dynamic set of Section~\ref{sec:closures}; the harmonics $(2,0),(2,2),(2,4)$ are obtained at each step from a real-linear quasi-steady solve.
+\item \textbf{C1.} Advance $a(t)$ with Eq.~\eqref{eq:E1} and the mean flow and streaks with Eq.~\eqref{eq:E2}; re-solve the wave-chain eigenproblem every $10$ time units and estimate $\gamma$ from successive eigenvectors.
+\item \textbf{Budget.} At states of the converged reference, solve the wave-chain eigenproblem on $U_P$, on $U_P+\dU$, on $U_P$ with streaks, and on the full base.
+\item \textbf{Frozen-base test.} Superpose the leading eigenmode at several amplitudes on a prescribed base, solve for the slaved harmonics, and read off the cubic coefficient.
+\item \textbf{Kernel.} Evaluate the first- and second-order eigenvalue perturbation (Appendix~\ref{app:kernel}) from the Poiseuille eigenpair.
+\end{itemize}

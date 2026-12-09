@@ -1,0 +1,2 @@
+{"name":"Airfoil from a coordinate file (NACA 0012 coordinates, alpha 0, Re_c 3e6)","type":"airfoil",
+ "airfoil":{"coords_file":"naca0012_selig.dat","alpha_deg":0.0,"Re_c":3e6,"sweep_deg":0.0,"N_crit":9,"resolution":"fast"}}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pkl
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+results/data/

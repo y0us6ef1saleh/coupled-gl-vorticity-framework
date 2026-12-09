@@ -1,0 +1,2 @@
+{"name":"NACA 0012, alpha 2 deg, Re_c 5e6, sweep 45 deg (TS + stationary crossflow)","type":"airfoil",
+ "airfoil":{"naca":"0012","alpha_deg":2.0,"Re_c":5e6,"sweep_deg":45.0,"N_crit":9,"resolution":"nominal","run_crossflow":true,"n_beta":20,"n_stations":35}}

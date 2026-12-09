@@ -1,0 +1,13 @@
+=== NACA 0012, alpha 2 deg, Re_c 5e6, sweep 45 deg (TS + stationary crossflow) ===
+
+TS N crossings (s/c): {5: '0.1332', 7: '0.1615', 9: '0.1993', 11: '0.2181'}
+N_crit=9.0 -> transition (TS) at s/c = 0.1908, x/c = 0.1684
+Crossflow N crossings (s/c): {3: '0.3365', 6: '0.4119', 9: '0.4798'}
+Laminar separation at s/c = 0.436
+
+WARNINGS:
+  - Inviscid panel-method Ue and a laminar boundary layer; no free-stream turbulence, roughness, compressibility, or separation-bubble physics.
+  - N-factor values are indicators; the transition N_crit must come from the user's own facility/experiment calibration.
+  - Laminar separation of the direct boundary-layer solver at s/c = 0.436: results downstream of it use the unvalidated plateau model and must NOT be used.
+  - Stage 1 (TS): compared with the published LST/PSE transition locations of Halila, Fidkowski & Martins (2019, Table 2; NACA 0012, alpha=0, Ncrit=8.14, Re_c 1-15e6): within 1.6% of their LST in all five cases (RESULTS 32; 70 BL points/14 frequencies/60 stations: resolution 'nominal' or finer). That reference is itself a computation (compressible M=0.1, XFOIL Cp), not an experiment; no experimental airfoil comparison yet; the nonzero-alpha and swept cases have no published benchmark.
+  - Crossflow: stationary waves only; beta >= 1.3/L0 modes are noise-level; only s/c upstream of laminar separation are valid; lst3d matches the FSC published table to 1.5e-4 but there is NO published swept-wing benchmark; travelling waves and non-parallel effects are not included.
