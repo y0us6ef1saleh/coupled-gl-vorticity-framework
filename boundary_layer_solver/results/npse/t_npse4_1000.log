@@ -1,0 +1,5 @@
+Re 1000.0 spatial alpha (0.279827361181856-0.00728718109413028j)
+temporal lam (0.003081990119288496-0.10007632286290147j)  c_g 0.42596882530380326  -sigma/cg= -0.0072352480656076275  vs alpha_i -0.00728718109413028
+x-x0=100 A(x)=1.037e-03  NPSE d alpha_i=-1.1766e-05 | temporal adj shift(full-complex harmonics) -nu/cg=-1.0979e-05 ratio 1.072 | (Im-only harmonics) -1.3968e-05 ratio 0.842
+x-x0=200 A(x)=2.154e-03  NPSE d alpha_i=-4.8772e-05 | temporal adj shift(full-complex harmonics) -nu/cg=-4.5971e-05 ratio 1.061 | (Im-only harmonics) -5.8023e-05 ratio 0.841
+x-x0=300 A(x)=4.511e-03  NPSE d alpha_i=-1.8564e-04 | temporal adj shift(full-complex harmonics) -nu/cg=-1.7479e-04 ratio 1.062 | (Im-only harmonics) -2.1216e-04 ratio 0.875

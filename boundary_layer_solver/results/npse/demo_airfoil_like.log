@@ -1,0 +1,10 @@
+BL dx 1 vs 0.5 at x=400: U 1.6e-06 V 4.3e-09 Ux 4.7e-09 Vx 3.5e-10
+BL dx 1 vs 0.5 at x=600: U 1.0e-06 V 2.4e-09 Ux 1.8e-08 Vx 1.4e-09
+BL dx 1 vs 0.5 at x=850: U 8.7e-07 V 1.6e-09 Ux 9.0e-10 Vx 1.2e-10
+min wall shear 0.30720142661426375 at x 899.9873509320156  Ue range 1.0 1.0051026759300696  m_local at x0 0.0633
+F=8e-05 Blasius     : N(x_end=1418 Re_eq)=2.351, N max 2.351 at x-index (Re_eq 1418), alpha_i sign change at Re_eq 758
+F=8e-05 airfoil-like: N(x_end=1418 Re_eq)=1.333, N max 1.333 at x-index (Re_eq 1418), alpha_i sign change at Re_eq 758
+F=0.0001 Blasius     : N(x_end=1418 Re_eq)=0.872, N max 1.708 at x-index (Re_eq 1250), alpha_i sign change at Re_eq 1257
+F=0.0001 airfoil-like: N(x_end=1418 Re_eq)=0.748, N max 1.080 at x-index (Re_eq 1333), alpha_i sign change at Re_eq 758
+F=0.00013 Blasius     : N(x_end=1418 Re_eq)=-6.243, N max 0.796 at x-index (Re_eq 1021), alpha_i sign change at Re_eq 1029
+F=0.00013 airfoil-like: N(x_end=1418 Re_eq)=-3.672, N max 0.000 at x-index (Re_eq 758), alpha_i sign change at Re_eq 758

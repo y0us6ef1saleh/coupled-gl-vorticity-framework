@@ -1,0 +1,12 @@
+3D spatial mode at start (0.1558336625868677-0.0018732877618326585j) omega 0.05500000000000001 beta 0.1558428131454236
+modes [(0, 0), (0, 2), (1, 1), (1, 3), (2, 0), (2, 2), (3, 1), (3, 3)]
+A0=0.004: not converged 0, outer its max 109, 815s
+(0, 0) max u amplitude 1.208e-01 at Re=1699 ; end 1.208e-01
+(0, 2) max u amplitude 1.793e-01 at Re=1699 ; end 1.793e-01
+(1, 1) max u amplitude 1.142e-02 at Re=1468 ; end 4.298e-03
+(1, 3) max u amplitude 1.061e-02 at Re=1462 ; end 5.612e-03
+(2, 0) max u amplitude 1.873e-03 at Re=1457 ; end 4.454e-04
+(2, 2) max u amplitude 1.020e-03 at Re=1451 ; end 2.741e-04
+(3, 1) max u amplitude 1.294e-04 at Re=1484 ; end 1.496e-05
+(3, 3) max u amplitude 1.441e-04 at Re=1451 ; end 2.258e-05
+alpha_i start -1.9438e-03 end -8.1898e-03

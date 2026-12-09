@@ -1,0 +1,6 @@
+Re   alpha_i(NPSE nonlin) alpha_i(NPSE lin, same Re)  | LST alpha_i with U:  | with U+ubar | dLST(mean) | dNPSE(total)   [x1e3]   ubar_max
+  899  NPSE alpha 0.169401-0.003780j | LST(U) 0.170505-0.003425j | LST(U+ub) 0.170485-0.003420j | d_alpha_i mean-flow +5.013e-06 | NPSE-LST(U) -3.547e-04 | ubar_max 2.30e-05
+ 1099  NPSE alpha 0.167833-0.005479j | LST(U) 0.168947-0.005084j | LST(U+ub) 0.168773-0.005033j | d_alpha_i mean-flow +5.017e-05 | NPSE-LST(U) -3.957e-04 | ubar_max 2.07e-04
+ 1251  NPSE alpha 0.166247-0.004145j | LST(U) 0.168294-0.003321j | LST(U+ub) 0.167102-0.003303j | d_alpha_i mean-flow +1.780e-05 | NPSE-LST(U) -8.242e-04 | ubar_max 1.11e-03
+ 1414  NPSE alpha 0.161901-0.002779j | LST(U) 0.167201+0.000941j | LST(U+ub) 0.161851-0.000925j | d_alpha_i mean-flow -1.866e-03 | NPSE-LST(U) -3.720e-03 | ubar_max 3.75e-03
+ 1500  NPSE alpha 0.158155-0.002556j | LST(U) 0.166056+0.004128j | LST(U+ub) 0.157114-0.000246j | d_alpha_i mean-flow -4.375e-03 | NPSE-LST(U) -6.684e-03 | ubar_max 6.46e-03

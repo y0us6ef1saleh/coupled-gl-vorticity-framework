@@ -1,5 +1,7 @@
 # Coupled Ginzburg–Landau–vorticity framework
 
+**Live interface:** [Streamlit application](https://coupled-gl-vorticity-framework-aagsun8rgwpyy55vbivktb.streamlit.app/) (closed 2D system of the paper §2 and the wing/blade transition tool; `app.py` at the repository root; run locally with `pip install -r requirements.txt && streamlit run app.py`). The address is that of the earlier deployment, which redeploys from `app.py` on `main`; the interface was smoke-tested here with a stubbed Streamlit only, not in a live Streamlit session.
+
 Research code, paper and reports for an amplitude–vorticity model of the saturation of instability waves, and its tests on oblique transition in plane Poiseuille flow and on boundary layers (swept wing, turbine blade).
 
 Author: Yousef Mohamed Mokhtar Saleh (Mechanical Power Engineering).
@@ -13,6 +15,7 @@ The model: a Landau-type amplitude equation whose saturation coefficient depends
 | `paper/` | LaTeX source and compiled `main.pdf` of the working-draft paper: reduced models for oblique transition in plane Poiseuille flow, a converged Galerkin reference, closure validity ranges, the growth-rate budget, and (Section 2) the closed two-dimensional mean-flow–amplitude system. Build: `cd paper && pdflatex main.tex` (twice). |
 | `paper_code/` | Python/shell scripts behind every number in the paper (run from inside the folder; `README` in `docs/PAPER_PACKAGE_README.md`). `dyn.py` reproduces the 2D closed-system check of Section 2. |
 | `boundary_layer_solver/` | `blsolver` package (linear stability, LST/LPSE/NPSE experiments, Görtler and crossflow tools), the engineer-facing `tool/wingblade.py` with examples and reference outputs, tests, and `results/RESULTS.md` (the full log of verified and failed tests, numbered sections). |
+| `app.py`, `app_logic.py` | Streamlit interface and its Streamlit-free logic. |
 | `docs/reports/` | The two earlier reports (Arabic mathematical/physical documentation; English numerical verification report). |
 
 ## Status: what is established and what is not

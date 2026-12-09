@@ -1,0 +1,6 @@
+t=200 |v11|=3.827e-04 actual +1.292e-03 | lam0 +1.063e-03 dU -1.728e-04 dS +1.464e-04 dfull -1.026e-05 | actual-lamfull +2.39e-04
+t=360 |v11|=4.595e-04 actual +9.527e-04 | lam0 +1.063e-03 dU -8.436e-04 dS +6.550e-04 dfull +3.963e-05 | actual-lamfull -1.50e-04
+t=440 |v11|=4.861e-04 actual +3.068e-04 | lam0 +1.063e-03 dU -1.945e-03 dS +1.252e-03 dfull +1.855e-04 | actual-lamfull -9.41e-04
+t=480 |v11|=4.856e-04 actual -4.917e-04 | lam0 +1.063e-03 dU -3.171e-03 dS +1.580e-03 dfull +1.938e-04 | actual-lamfull -1.75e-03
+t=520 |v11|=4.633e-04 actual -2.282e-03 | lam0 +1.063e-03 dU -5.483e-03 dS +1.890e-03 dfull +2.513e-05 | actual-lamfull -3.37e-03
+t=560 |v11|=3.907e-04 actual -8.150e-03 | lam0 +1.063e-03 dU -7.791e-03 dS +3.231e-03 dfull +8.095e-04 | actual-lamfull -1.00e-02

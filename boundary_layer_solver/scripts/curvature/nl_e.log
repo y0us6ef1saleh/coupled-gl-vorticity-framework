@@ -1,0 +1,4 @@
+N=60 nm=3 nz=12 dxi=0.040: A1 max over run 0.2742, A1(xi=41)=0.2053, u0=0.1550
+N=60 nm=5 nz=16 dxi=0.040: A1 max over run 0.2742, A1(xi=41)=0.2048, u0=0.1546
+N=60 nm=5 nz=16 dxi=0.020: A1 max over run 0.2716, A1(xi=41)=0.2049, u0=0.1545
+N=90 nm=5 nz=16 dxi=0.040: A1 max over run 0.2743, A1(xi=41)=0.2048, u0=0.1547

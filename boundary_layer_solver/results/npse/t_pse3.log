@@ -1,0 +1,9 @@
+uvw int(-alpha_i)=1.52920  growth of max|u| = 1.33405  growth of energy-norm = 1.52877
+u int(-alpha_i)=1.49321  growth of max|u| = 1.33988  growth of energy-norm = 1.53464
+energy_v int(-alpha_i)=1.65586  growth of max|u| = 1.31367  growth of energy-norm = 1.50830
+u vs uvw: max|dGu| over x = 5.84e-03, max|dGE| = 5.87e-03, final dGu 5.84e-03
+energy_v vs uvw: max|dGu| over x = 2.04e-02, max|dGE| = 2.05e-02, final dGu -2.04e-02
+dx 1.0 sign changes of d2(alpha_i): 4 of 318
+dx 2.0 sign changes of d2(alpha_i): 3 of 158
+dx 4.0 sign changes of d2(alpha_i): 3 of 78
+dx 8.0 sign changes of d2(alpha_i): 1 of 38

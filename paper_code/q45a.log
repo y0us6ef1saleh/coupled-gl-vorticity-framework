@@ -1,0 +1,21 @@
+lam0 9.264e-04 tgt -0.1855
+  50 A=1.05e-04 | dlam: full -1.91e-05 U -2.19e-05 S +2.71e-06 | nl -4.86e-06 (beta=23.0) | ens 4.96e-08 Estr 7.74e-09
+ 100 A=1.10e-04 | dlam: full +3.34e-05 U -2.58e-05 S +5.88e-05 | nl -5.25e-06 (beta=22.8) | ens 7.95e-08 Estr 1.80e-07
+ 150 A=1.15e-04 | dlam: full +1.05e-04 U -3.69e-05 S +1.41e-04 | nl -5.70e-06 (beta=22.5) | ens 9.96e-08 Estr 9.03e-07
+ 200 A=1.21e-04 | dlam: full +1.89e-04 U -5.43e-05 S +2.41e-04 | nl -6.22e-06 (beta=22.3) | ens 1.34e-07 Estr 2.63e-06
+ 250 A=1.28e-04 | dlam: full +2.80e-04 U -7.95e-05 S +3.56e-04 | nl -6.84e-06 (beta=22.1) | ens 2.22e-07 Estr 5.87e-06
+ 300 A=1.36e-04 | dlam: full +3.75e-04 U -1.14e-04 S +4.84e-04 | nl -7.59e-06 (beta=21.8) | ens 4.53e-07 Estr 1.12e-05
+ 350 A=1.45e-04 | dlam: full +4.72e-04 U -1.60e-04 S +6.23e-04 | nl -8.47e-06 (beta=21.6) | ens 1.00e-06 Estr 1.93e-05
+ 400 A=1.55e-04 | dlam: full +5.68e-04 U -2.21e-04 S +7.77e-04 | nl -9.54e-06 (beta=21.4) | ens 2.19e-06 Estr 3.11e-05
+ 450 A=1.66e-04 | dlam: full +6.62e-04 U -3.01e-04 S +9.45e-04 | nl -1.08e-05 (beta=21.1) | ens 4.63e-06 Estr 4.79e-05
+ 500 A=1.79e-04 | dlam: full +7.50e-04 U -4.08e-04 S +1.13e-03 | nl -1.23e-05 (beta=20.8) | ens 9.43e-06 Estr 7.12e-05
+ 550 A=1.94e-04 | dlam: full +8.28e-04 U -5.49e-04 S +1.34e-03 | nl -1.41e-05 (beta=20.5) | ens 1.86e-05 Estr 1.03e-04
+ 600 A=2.11e-04 | dlam: full +8.90e-04 U -7.36e-04 S +1.58e-03 | nl -1.63e-05 (beta=20.2) | ens 3.61e-05 Estr 1.47e-04
+ 650 A=2.30e-04 | dlam: full +9.25e-04 U -9.86e-04 S +1.86e-03 | nl -1.87e-05 (beta=19.8) | ens 6.88e-05 Estr 2.07e-04
+ 700 A=2.50e-04 | dlam: full +9.20e-04 U -1.32e-03 S +2.18e-03 | nl -2.15e-05 (beta=19.4) | ens 1.30e-04 Estr 2.89e-04
+ 750 A=2.71e-04 | dlam: full +8.57e-04 U -1.75e-03 S +2.55e-03 | nl -2.44e-05 (beta=18.9) | ens 2.43e-04 Estr 4.00e-04
+ 800 A=2.92e-04 | dlam: full +7.12e-04 U -2.31e-03 S +3.00e-03 | nl -2.72e-05 (beta=18.4) | ens 4.50e-04 Estr 5.50e-04
+ 850 A=3.11e-04 | dlam: full +4.60e-04 U -2.99e-03 S +3.52e-03 | nl -2.94e-05 (beta=17.7) | ens 8.21e-04 Estr 7.50e-04
+ 900 A=3.25e-04 | dlam: full +7.31e-05 U -3.80e-03 S +4.14e-03 | nl -3.06e-05 (beta=17.0) | ens 1.47e-03 Estr 1.01e-03
+ 950 A=3.31e-04 | dlam: full -4.67e-04 U -4.68e-03 S +4.82e-03 | nl -3.12e-05 (beta=16.8) | ens 2.53e-03 Estr 1.34e-03
+1000 A=3.25e-04 | dlam: full -1.15e-03 U -5.58e-03 S +5.47e-03 | nl -3.37e-05 (beta=18.7) | ens 4.19e-03 Estr 1.75e-03

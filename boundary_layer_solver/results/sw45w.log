@@ -1,0 +1,15 @@
+panels: 400  Ue max 1.3393 at s/c=0.050  Cl-ish gamma 0.0593
+BL march 24s
+min wall shear -2.937e+02 at s/c=0.615; H max 6.244 at s/c=0.615
+laminar separation (tau<=0) at s/c = 0.4357847264552093
+Cross-flow (stationary, omega=0) N envelope over beta; sweep 45 deg, We=1.000
+ s/c=0.06  N_CF=2.28  best beta=1.628 (lambda_z=3.9 L0 = 0.0017 c)  alpha=(-1.1721026298218575-0.011529377069569689j)
+ s/c=0.11  N_CF=2.74  best beta=1.628 (lambda_z=3.9 L0 = 0.0017 c)  alpha=(-1.228674995469788+0.00041443183190045205j)
+ s/c=0.15  N_CF=2.23  best beta=1.628 (lambda_z=3.9 L0 = 0.0017 c)  alpha=(-1.2590706825935478+0.0037608111810488462j)
+ s/c=0.20  N_CF=1.82  best beta=1.628 (lambda_z=3.9 L0 = 0.0017 c)  alpha=(-1.284240986021169+0.0032631278245753848j)
+ s/c=0.30  N_CF=1.77  best beta=0.314 (lambda_z=20.0 L0 = 0.0090 c)  alpha=(-0.2748820897599495-0.011912092887192815j)
+ s/c=0.41  N_CF=5.77  best beta=0.314 (lambda_z=20.0 L0 = 0.0090 c)  alpha=(-0.29191955530063607-0.020366195576450984j)
+ s/c=0.50  N_CF=10.12  best beta=0.473 (lambda_z=13.3 L0 = 0.0059 c)  alpha=(nan+0j)
+N_CF=3 at s/c = 0.3365
+N_CF=6 at s/c = 0.4119
+N_CF=9 at s/c = 0.4734

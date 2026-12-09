@@ -1,0 +1,12 @@
+C1 weight uvw N(end)=1.435116 alpha_i(end)=-4.894262e-03
+C1 weight u N(end)=1.400931 alpha_i(end)=-4.807595e-03
+C1 weight energy_v N(end)=1.556415 alpha_i(end)=-5.152029e-03
+C2 dx 1 N(end)=1.529127 sawtooth(max|d2 alpha_i|)=1.70e-05
+C2 dx 2 N(end)=1.529202 sawtooth(max|d2 alpha_i|)=5.40e-05
+C2 dx 4 N(end)=1.529290 sawtooth(max|d2 alpha_i|)=1.53e-04
+C2 dx 8 N(end)=1.529251 sawtooth(max|d2 alpha_i|)=2.73e-04
+C2 dx 16 N(end)=1.528370 sawtooth(max|d2 alpha_i|)=3.05e-04
+C2 keep_px dx 8 N=0.2180 alpha_i range -4.53e-03..-7.35e-05
+C2 keep_px dx 4 N=0.2160 alpha_i range -5.18e-03..-7.35e-05
+C2 keep_px dx 2 N=145.4124 alpha_i range -4.97e+00..-3.62e-05
+C2 keep_px dx 1 N=4182.9726 alpha_i range -9.41e+01..-6.20e-05

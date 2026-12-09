@@ -1,0 +1,3 @@
+N=200: speed rel err (>0.1c from TE, exact speed>0.3): max 0.4707 mean 0.03990 | Gamma err 18.93%
+N=400: speed rel err (>0.1c from TE, exact speed>0.3): max 0.0493 mean 0.00656 | Gamma err -2.18%
+N=800: speed rel err (>0.1c from TE, exact speed>0.3): max 0.0208 mean 0.00271 | Gamma err -0.86%

@@ -1,0 +1,5 @@
+--- critical Reynolds number (spatial, parallel, Blasius): min over omega of the lower-branch neutral Re
+Re_crit(delta*) = 519.060 at omega = 0.12049 alpha = 0.30377
+Re 1000 neutral omega: ['0.05509', '0.13072']
+Re 1500 neutral omega: ['0.04041', '0.11596']
+Re 1000: max -alpha_i = 0.00737 at omega 0.09000

@@ -1,0 +1,2 @@
+Re_c=2.73e+06 Ren=1.365e+06 sq=1168.3 beta=0.9507 start alpha=(-0.8932-0.0206j) A0=0.002 K=4 dx=2
+x_tr (urms/Ue >= 0.15/0.20/0.25): {0.15: None, 0.2: None, 0.25: None}  urms/Ue at x=0.74: 0.003   [123s]

@@ -1,0 +1,25 @@
+lam0 9.264e-04 tgt -0.1855
+  20 A=3.06e-04 | dlam: full -2.81e-04 U -1.79e-04 S -1.02e-04 | nl -4.15e-05 (beta=23.0) | ens 5.06e-07 Estr 5.63e-09
+  40 A=3.11e-04 | dlam: full -3.02e-04 U -2.62e-04 S -4.51e-05 | nl -3.93e-05 (beta=21.1) | ens 3.26e-06 Estr 2.03e-07
+  60 A=3.16e-04 | dlam: full -5.97e-05 U -2.24e-04 S +1.54e-04 | nl -3.90e-05 (beta=20.5) | ens 4.37e-06 Estr 1.51e-06
+  80 A=3.22e-04 | dlam: full +8.81e-05 U -3.20e-04 S +3.84e-04 | nl -3.90e-05 (beta=20.0) | ens 5.30e-06 Estr 5.66e-06
+ 100 A=3.27e-04 | dlam: full +2.36e-04 U -4.87e-04 S +6.76e-04 | nl -3.92e-05 (beta=19.7) | ens 6.93e-06 Estr 1.49e-05
+ 120 A=3.33e-04 | dlam: full +3.81e-04 U -7.33e-04 S +1.03e-03 | nl -3.97e-05 (beta=19.5) | ens 1.17e-05 Estr 3.17e-05
+ 140 A=3.40e-04 | dlam: full +5.03e-04 U -1.08e-03 S +1.44e-03 | nl -4.08e-05 (beta=19.5) | ens 2.45e-05 Estr 5.92e-05
+ 160 A=3.47e-04 | dlam: full +5.77e-04 U -1.53e-03 S +1.90e-03 | nl -4.23e-05 (beta=19.6) | ens 5.49e-05 Estr 1.00e-04
+ 180 A=3.55e-04 | dlam: full +5.79e-04 U -2.12e-03 S +2.40e-03 | nl -4.42e-05 (beta=19.9) | ens 1.18e-04 Estr 1.59e-04
+ 200 A=3.62e-04 | dlam: full +4.86e-04 U -2.85e-03 S +2.93e-03 | nl -4.65e-05 (beta=20.3) | ens 2.40e-04 Estr 2.37e-04
+ 220 A=3.68e-04 | dlam: full +2.82e-04 U -3.73e-03 S +3.49e-03 | nl -4.88e-05 (beta=20.9) | ens 4.53e-04 Estr 3.40e-04
+ 240 A=3.72e-04 | dlam: full -3.75e-05 U -4.74e-03 S +4.07e-03 | nl -5.10e-05 (beta=21.4) | ens 8.01e-04 Estr 4.69e-04
+ 260 A=3.74e-04 | dlam: full -4.54e-04 U -5.82e-03 S +4.66e-03 | nl -5.26e-05 (beta=22.0) | ens 1.33e-03 Estr 6.25e-04
+ 280 A=3.72e-04 | dlam: full -9.25e-04 U -6.89e-03 S +5.27e-03 | nl -5.28e-05 (beta=22.3) | ens 2.07e-03 Estr 8.06e-04
+ 300 A=3.67e-04 | dlam: full -1.40e-03 U -7.84e-03 S +5.88e-03 | nl -5.05e-05 (beta=21.9) | ens 3.05e-03 Estr 1.01e-03
+ 320 A=3.57e-04 | dlam: full -1.83e-03 U -8.59e-03 S +6.47e-03 | nl -4.53e-05 (beta=20.5) | ens 4.23e-03 Estr 1.23e-03
+ 340 A=3.44e-04 | dlam: full -2.21e-03 U -9.12e-03 S +7.01e-03 | nl -3.78e-05 (beta=18.3) | ens 5.60e-03 Estr 1.46e-03
+ 360 A=3.29e-04 | dlam: full -2.56e-03 U -9.50e-03 S +7.49e-03 | nl -2.91e-05 (beta=15.4) | ens 7.11e-03 Estr 1.70e-03
+ 380 A=3.11e-04 | dlam: full -2.91e-03 U -9.81e-03 S +7.92e-03 | nl -2.06e-05 (beta=12.2) | ens 8.73e-03 Estr 1.95e-03
+ 400 A=2.91e-04 | dlam: full -3.30e-03 U -1.01e-02 S +8.31e-03 | nl -1.38e-05 (beta=9.3) | ens 1.04e-02 Estr 2.20e-03
+ 420 A=2.71e-04 | dlam: full -3.77e-03 U -1.03e-02 S +8.62e-03 | nl -1.11e-05 (beta=8.6) | ens 1.22e-02 Estr 2.44e-03
+ 440 A=2.49e-04 | dlam: full -4.32e-03 U -1.05e-02 S +8.79e-03 | nl -1.43e-05 (beta=12.9) | ens 1.40e-02 Estr 2.69e-03
+ 460 A=2.27e-04 | dlam: full -4.92e-03 U -1.06e-02 S +8.73e-03 | nl -2.34e-05 (beta=24.5) | ens 1.57e-02 Estr 2.92e-03
+ 480 A=2.07e-04 | dlam: full -5.45e-03 U -1.05e-02 S +8.43e-03 | nl -3.47e-05 (beta=42.0) | ens 1.73e-02 Estr 3.14e-03

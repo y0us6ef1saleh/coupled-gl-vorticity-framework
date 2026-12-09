@@ -1,0 +1,5 @@
+t=120 lag(measured actual-g1) +2.638e-05 | gamma predicted (first-order) Re +5.908e-05 Im +1.507e-04 | ratio 2.24
+t=200 lag(measured actual-g1) -9.573e-05 | gamma predicted (first-order) Re +1.662e-05 Im +3.551e-04 | ratio -0.17
+t=280 lag(measured actual-g1) -4.067e-04 | gamma predicted (first-order) Re -8.335e-04 Im +5.894e-04 | ratio 2.05
+t=320 lag(measured actual-g1) +3.754e-03 | gamma predicted (first-order) Re -5.769e-04 Im +6.956e-04 | ratio -0.15
+t=360 lag(measured actual-g1) -8.767e-05 | gamma predicted (first-order) Re +6.048e-03 Im +7.323e-03 | ratio -68.98

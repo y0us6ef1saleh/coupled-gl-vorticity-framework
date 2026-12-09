@@ -1,0 +1,6 @@
+F 0.0001 unstable Re range ~ 750.0 1200.0 min alpha_i -0.00728717981513898
+ start Re0=758.0  local: Nmax=1.6155 at Re=1243 | LPSE int(-ai): Nmax=1.9000 at Re=1243 | LPSE growth max|u|: max=1.7071 at Re=1243
+ branch-II (alpha_i crossing 0): local 1198.5  LPSE nan
+F 5e-05 unstable Re range ~ 1100.0 2050.0 min alpha_i -0.010401963168102995
+ start Re0=1108.0  local: Nmax=4.6681 at Re=2054 | LPSE int(-ai): Nmax=5.0135 at Re=2092 | LPSE growth max|u|: max=4.7673 at Re=2092
+ branch-II (alpha_i crossing 0): local 2054.2  LPSE 2054.2

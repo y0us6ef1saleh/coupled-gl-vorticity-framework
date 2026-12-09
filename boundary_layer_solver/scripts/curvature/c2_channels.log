@@ -1,0 +1,10 @@
+m=0.0 lam=0.5 ratio=3.0  gamma=0.00379  <|w'|^2>(layer 6d*)=0.1363 (omega_x part 0.000815)
+   full  beta0=0.0170 beta2=0.094  beta_VS=beta2/<|w'|^2>=0.69
+   mean  beta0=0.0142 beta2=0.054  beta_VS=beta2/<|w'|^2>=0.39
+   harm  beta0=0.0028 beta2=0.004  beta_VS=beta2/<|w'|^2>=0.03
+   sum(mean+harm): beta0=0.0170 beta2=0.058
+m=0.3 lam=0.5 ratio=3.0  gamma=0.00413  <|w'|^2>(layer 6d*)=0.2516 (omega_x part 0.00392)
+   full  beta0=0.0359 beta2=0.599  beta_VS=beta2/<|w'|^2>=2.38
+   mean  beta0=0.0234 beta2=0.071  beta_VS=beta2/<|w'|^2>=0.28
+   harm  beta0=0.0128 beta2=0.092  beta_VS=beta2/<|w'|^2>=0.36
+   sum(mean+harm): beta0=0.0361 beta2=0.163

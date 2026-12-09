@@ -1,0 +1,4 @@
+eigenvalue (6.2068475239945375e-09-0.051522493935260726j)  y* 2.2270970923805433
+streak steady, A=0.002: max|u_s| = 4.6923e+00 (Galerkin v-eta) vs 4.6924e+00 (NPSE) | rel diff u 6.91e-06, v 2.85e-08, w 2.42e-08
+PASS  steady streak (0,2): NPSE (primitive, convective form) vs Galerkin (v,eta, rotational form): u 6.9e-06 v 2.9e-08 w 2.4e-08
+PASS  uniform-flow streak march vs analytic sine series: dx=1: x=100: u_max 9.518e-02, rel err 4.03e-04 | x=1000: u_max 7.181e-01, rel err 1.61e-04 | x=5000: u_max 1.933e+00, rel err 5.32e-05 | x=20000: u_max 2.689e+00, rel err 7.42e-06

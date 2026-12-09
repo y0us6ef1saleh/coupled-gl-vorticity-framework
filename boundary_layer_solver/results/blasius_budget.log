@@ -1,0 +1,5 @@
+t=240 |v11|=5.199e-04 actual dln|v11|/dt=+2.2917e-03 | lam0 +2.2221e-03 dU -2.2864e-04 dS +1.4028e-04 dfull -7.0628e-05 | actual-(lamfull) +1.40e-04  [55s]
+t=420 |v11|=7.613e-04 actual dln|v11|/dt=+1.5434e-03 | lam0 +2.2221e-03 dU -1.8601e-03 dS +9.4407e-04 dfull -3.5091e-04 | actual-(lamfull) -3.28e-04  [55s]
+t=480 |v11|=7.991e-04 actual dln|v11|/dt=-4.4087e-04 | lam0 +2.2221e-03 dU -4.3897e-03 dS +8.9255e-04 dfull -1.3872e-03 | actual-(lamfull) -1.28e-03  [65s]
+t=520 |v11|=7.406e-04 actual dln|v11|/dt=-4.0578e-03 | lam0 +2.2221e-03 dU -7.9620e-03 dS +1.1674e-04 dfull -2.8314e-03 | actual-(lamfull) -3.45e-03  [55s]
+t=560 |v11|=5.587e-04 actual dln|v11|/dt=-1.0647e-02 | lam0 +2.2221e-03 dU -1.3248e-02 dS -7.5136e-04 dfull -4.2165e-03 | actual-(lamfull) -8.65e-03  [56s]

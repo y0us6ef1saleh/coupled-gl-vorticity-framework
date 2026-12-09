@@ -1,0 +1,8 @@
+lz/c=0.004 s 0.12-0.40: dxi=0.001 7.640  0.0005 7.588  Richardson 7.537 | local N_G(s 0.15-0.40) 6.906 | marched/local 1.091
+lz/c=0.004 s 0.43-0.80: dxi=0.001 12.393  0.0005 12.286  Richardson 12.179 | local N_G(s 0.46-0.80) 11.139 | marched/local 1.093
+lz/c=0.008 s 0.12-0.40: dxi=0.001 5.667  0.0005 5.640  Richardson 5.613 | local N_G(s 0.15-0.40) 5.077 | marched/local 1.106
+lz/c=0.008 s 0.43-0.80: dxi=0.001 9.878  0.0005 9.808  Richardson 9.739 | local N_G(s 0.46-0.80) 8.924 | marched/local 1.091
+lz/c=0.016 s 0.12-0.40: dxi=0.001 3.565  0.0005 3.556  Richardson 3.548 | local N_G(s 0.15-0.40) 3.011 | marched/local 1.178
+lz/c=0.016 s 0.43-0.80: dxi=0.001 6.683  0.0005 6.650  Richardson 6.616 | local N_G(s 0.46-0.80) 6.063 | marched/local 1.091
+lz/c=0.032 s 0.12-0.40: dxi=0.001 2.103  0.0005 2.101  Richardson 2.099 | local N_G(s 0.15-0.40) 1.476 | marched/local 1.422
+lz/c=0.032 s 0.43-0.80: dxi=0.001 4.017  0.0005 4.005  Richardson 3.992 | local N_G(s 0.46-0.80) 3.587 | marched/local 1.113

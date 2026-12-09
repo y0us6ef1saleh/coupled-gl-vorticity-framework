@@ -1,0 +1,9 @@
+panels: Cp table  Ue max 1.3151 at s/c=0.709  Cl-ish gamma nan
+BL march 11s
+min wall shear -5.250e-02 at s/c=0.780; H max 3.022 at s/c=0.778
+laminar separation (tau<=0) at s/c = 0.7777911578103692
+LST 414s
+N=5 reached at s/c = not reached (max N 1.35 at s/c=0.777)
+N=7 reached at s/c = not reached (max N 1.35 at s/c=0.777)
+N=9 reached at s/c = not reached (max N 1.35 at s/c=0.777)
+N=11 reached at s/c = not reached (max N 1.35 at s/c=0.777)

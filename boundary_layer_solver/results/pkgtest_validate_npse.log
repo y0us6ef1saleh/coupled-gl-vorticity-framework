@@ -1,0 +1,5 @@
+group velocity 0.42780079895920337
+chain eig (8.350731174720484e-09-0.0728638092862978j) vs (8.389869498893797e-09-0.07286380924847057j)
+A=5e-04 NPSE d alpha_i=+1.4516e-05 | Galerkin g1(L2,fixed shape)=+3.1410e-06 adjoint shift Re nu=-6.0220e-06 -> -nu/cg=+1.4077e-05 | ratio NPSE/adjoint 1.031
+PASS  NPSE(A=1e-9) = LPSE: max|d alpha| = 8.9e-12
+PASS  parallel NPSE harmonic Landau shift vs temporal Galerkin (adjoint-projected, via c_g): ratio 1.031 at A=5e-4

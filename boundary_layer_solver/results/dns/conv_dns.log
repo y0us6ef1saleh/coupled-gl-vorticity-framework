@@ -1,0 +1,6 @@
+spatial convergence: c (Nx1024,ny96,Nt512) vs d (Nx1536,ny128,Nt512)
+ A1 rel diff at x=100..800: max 0.28%  at 600: 0.02%, 700: -0.08%
+ A2 rel diff at x=100..800: max 0.49%  at 600: 0.16%, 700: 0.29%
+ A3 rel diff at x=100..800: max 3.50%  at 600: 0.10%, 700: -0.79%
+ mean (x 400..800) max rel diff 0.38%
+ A1 saturation (x=800): c 0.0898 d 0.0895

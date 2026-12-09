@@ -1,10 +1,10 @@
 __pycache__/
 *.pyc
 *.pkl
-*.aux
-*.log
-*.out
-*.bbl
-*.blg
-*.toc
-results/data/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+boundary_layer_solver/results/data/

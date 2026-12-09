@@ -1,0 +1,8 @@
+m=0.3 lam=0.5 r=3 {'N': 60, 'dxi': 0.02, 'nm': 3} gamma=0.00412 beta0=0.0424 beta2=0.2696
+m=0.3 lam=0.5 r=3 {'N': 80, 'dxi': 0.02, 'nm': 3} gamma=0.00412 beta0=0.0415 beta2=0.2503
+m=0.3 lam=0.5 r=3 {'N': 60, 'dxi': 0.01, 'nm': 3} gamma=0.00411 beta0=0.0430 beta2=0.2765
+m=0.3 lam=0.5 r=3 {'N': 60, 'dxi': 0.02, 'nm': 4} gamma=0.00412 beta0=0.0424 beta2=0.2696
+m=0 lam=1 r=3 {'N': 60, 'dxi': 0.02, 'nm': 3} gamma=0.01328 beta0=0.0463 beta2=0.2313
+m=0 lam=1 r=3 {'N': 80, 'dxi': 0.02, 'nm': 3} gamma=0.01328 beta0=0.0458 beta2=0.2268
+m=0 lam=1 r=3 {'N': 60, 'dxi': 0.01, 'nm': 3} gamma=0.01319 beta0=0.0482 beta2=0.2497
+m=0 lam=1 r=3 {'N': 60, 'dxi': 0.02, 'nm': 4} gamma=0.01328 beta0=0.0463 beta2=0.2313

@@ -1,0 +1,7 @@
+PASS  LPSE local eigenvalue = (v,eta) spatial solver :: |d alpha| = 2.0e-07
+PASS  parallel-flow LPSE march keeps alpha :: max|d alpha| = 1.9e-15, iterations <= 2
+PASS  normalisation iteration reaches 1e-11 (secant) :: iterations per step: max 5, mean 4.2
+PASS  N independent of dx = 2,4,8 (0.5%) :: N = [1.11428 1.1143  1.11416]
+PASS  operator annihilates the x-shift solution (U_x, V_x) :: u-momentum 1.0e-12, continuity 1.3e-12 (scale 3e-7)
+
+5/5 tests passed

@@ -1,0 +1,13 @@
+m=-0.05 G_theta(lam_d*=0.3)=0.3789  | Re=1000 vs N=160,ymax=80: 0.3789
+m= 0.00 G_theta(lam_d*=0.3)=0.4126  | Re=1000 vs N=160,ymax=80: 0.4126
+m= 0.10 G_theta(lam_d*=0.3)=0.4401  | Re=1000 vs N=160,ymax=80: 0.4401
+m= 0.30 G_theta(lam_d*=0.3)=0.4596  | Re=1000 vs N=160,ymax=80: 0.4596
+m= 1.00 G_theta(lam_d*=0.3)=0.4758  | Re=1000 vs N=160,ymax=80: 0.4758
+Rh=-4 G_theta(0.3)=0.6403
+Rh=-2 G_theta(0.3)=0.5387
+Rh=-1 G_theta(0.3)=0.4798
+Rh=+0 G_theta(0.3)=0.4126
+Rh=+1 G_theta(0.3)=0.3321
+Rh=+2 G_theta(0.3)=0.2245
+Rh 4 unstable even at G=0 (no marginal G)
+Rh 8 unstable even at G=0 (no marginal G)

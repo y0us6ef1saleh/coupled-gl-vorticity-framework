@@ -1,0 +1,5 @@
+t=240 dfull -7.063e-05 nu_nl -2.226e-05 (31.5% of |dfull|) | actual +2.292e-03 lamfull +2.151e-03 g1 +2.129e-03 lag(actual-g1) +1.625e-04
+t=420 dfull -3.509e-04 nu_nl -7.605e-04 (216.7% of |dfull|) | actual +1.543e-03 lamfull +1.871e-03 g1 +1.111e-03 lag(actual-g1) +4.327e-04
+t=480 dfull -1.387e-03 nu_nl -1.174e-03 (84.6% of |dfull|) | actual -4.409e-04 lamfull +8.349e-04 g1 -3.392e-04 lag(actual-g1) -1.017e-04
+t=520 dfull -2.831e-03 nu_nl -9.357e-04 (33.0% of |dfull|) | actual -4.058e-03 lamfull -6.094e-04 g1 -1.545e-03 lag(actual-g1) -2.513e-03
+t=560 dfull -4.216e-03 nu_nl -4.338e-04 (10.3% of |dfull|) | actual -1.065e-02 lamfull -1.994e-03 g1 -2.428e-03 lag(actual-g1) -8.219e-03

@@ -1,0 +1,9 @@
+panels: 400  Ue max 1.1889 at s/c=0.134  Cl-ish gamma 0.0000
+BL march 13s
+min wall shear -1.775e+00 at s/c=0.620; H max 4.198 at s/c=0.614
+laminar separation (tau<=0) at s/c = 0.6142331521639905
+LST 204s
+N=5 reached at s/c = not reached (max N 2.83 at s/c=0.613)
+N=7 reached at s/c = not reached (max N 2.83 at s/c=0.613)
+N=9 reached at s/c = not reached (max N 2.83 at s/c=0.613)
+N=11 reached at s/c = not reached (max N 2.83 at s/c=0.613)

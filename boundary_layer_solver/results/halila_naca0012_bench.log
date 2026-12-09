@@ -1,0 +1,5 @@
+Re=1e6: this code x/c(N=8.14)=0.496 (N=9: 0.519) | published LST 0.493 PSE 0.498 | diff vs LST +0.6% vs PSE -0.4%
+Re=3e6: this code x/c(N=8.14)=0.351 (N=9: 0.372) | published LST 0.349 PSE 0.333 | diff vs LST +0.5% vs PSE +5.3%
+Re=5e6: this code x/c(N=8.14)=0.291 (N=9: 0.310) | published LST 0.296 PSE 0.297 | diff vs LST -1.6% vs PSE -1.9%
+Re=8e6: this code x/c(N=8.14)=0.246 (N=9: 0.261) | published LST 0.246 PSE 0.249 | diff vs LST -0.1% vs PSE -1.3%
+Re=15e6: this code x/c(N=8.14)=0.191 (N=9: 0.203) | published LST 0.191 PSE 0.192 | diff vs LST +0.0% vs PSE -0.5%

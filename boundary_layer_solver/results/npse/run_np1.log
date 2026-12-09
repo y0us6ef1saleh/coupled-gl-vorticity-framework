@@ -1,0 +1,4 @@
+A0=1e-09: max A1=5.520e-09 at Re=1250 | A1(end)=5.199e-09 | A2 max 2.11e-16 | mean max 4.56e-16 | outer its max 2 | 18s
+A0=2e-03: max A1=1.230e-02 at Re=1296 | A1(end)=1.230e-02 | A2 max 9.02e-04 | mean max 1.73e-03 | outer its max 9 | 53s
+A0=5e-03: max A1=4.228e-02 at Re=1299 | A1(end)=4.228e-02 | A2 max 7.67e-03 | mean max 1.23e-02 | outer its max 30 | 90s
+A0=1e-02: max A1=nan at Re=1239 | A1(end)=nan | A2 max nan | mean max nan | outer its max 30 | 138s

@@ -1,0 +1,11 @@
+panels: 400  Ue max 1.1889 at s/c=0.134  Cl-ish gamma 0.0000
+BL march 7s
+min wall shear -8.580e-02 at s/c=0.923; H max 3.941 at s/c=0.613
+laminar separation (tau<=0) at s/c = 0.7296040586986818
+PLATEAU model: Ue frozen at s/c=0.7077 (0.97 of separation), value 1.0566
+after plateau: min tau 8.216e-03, H max 3.941, tau<=0 at None
+LST 542s
+N=5 reached at s/c = 0.7102
+N=7 reached at s/c = not reached (max N 5.67 at s/c=0.969)
+N=9 reached at s/c = not reached (max N 5.67 at s/c=0.969)
+N=11 reached at s/c = not reached (max N 5.67 at s/c=0.969)

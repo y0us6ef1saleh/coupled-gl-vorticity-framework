@@ -1,0 +1,4 @@
+F=0.0001 full: PSE max|u| growth max 1.7071 at Re=1243 | local-adiabatic max|u| growth max 1.4804 at Re=1243 | diff at peak-of-PSE 0.2267 | final diff 0.2619
+F=0.0001 quasi: PSE max|u| growth max 1.6641 at Re=1243 | local-adiabatic max|u| growth max 1.4286 at Re=1243 | diff at peak-of-PSE 0.2356 | final diff 0.2710
+F=5e-05 full: PSE max|u| growth max 4.7673 at Re=2092 | local-adiabatic max|u| growth max 4.4818 at Re=2054 | diff at peak-of-PSE 0.2929 | final diff 0.3399
+F=5e-05 quasi: PSE max|u| growth max 4.7222 at Re=2092 | local-adiabatic max|u| growth max 4.4312 at Re=2054 | diff at peak-of-PSE 0.3014 | final diff 0.3485

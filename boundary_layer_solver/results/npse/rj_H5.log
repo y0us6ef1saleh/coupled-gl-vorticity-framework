@@ -1,0 +1,9 @@
+H=5 px=0 dx=4 A0=0.0025 alpha0=(0.174892798008791+0.005016070682868504j) | fundamental max 6.1740e-02 at Re 1699 | end 6.174e-02 | A2 max 9.72e-03 | mean max 2.50e-02 | nonconv 0 | 1161s
+Re  700  A1 2.398e-03  A2 1.27e-05  mean 1.10e-05  alpha_i 0.00469
+Re  798  A1 1.997e-03  A2 6.74e-05  mean 1.32e-05  alpha_i -0.00072
+Re  899  A1 2.271e-03  A2 4.99e-05  mean 2.30e-05  alpha_i -0.00378
+Re 1002  A1 3.337e-03  A2 1.30e-04  mean 6.48e-05  alpha_i -0.00527
+Re 1202  A1 9.751e-03  A2 8.54e-04  mean 6.79e-04  alpha_i -0.00471
+Re 1414  A1 2.413e-02  A2 3.12e-03  mean 3.75e-03  alpha_i -0.00278
+Re 1519  A1 3.424e-02  A2 4.39e-03  mean 7.32e-03  alpha_i -0.00254
+Re 1650  A1 5.269e-02  A2 7.49e-03  mean 1.79e-02  alpha_i -0.00241

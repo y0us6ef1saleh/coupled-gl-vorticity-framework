@@ -1,0 +1,7 @@
+m=0.0 rot=+0e+00 lam=0.5 G2/G2c=2.0 | Gc2=1.991 gamma=0.00204 (loc 0.00205) beta0=0.0165 beta2=0.082 om/u=0.0531 betaVS=29.3
+m=0.0 rot=+0e+00 lam=0.5 G2/G2c=3.0 | Gc2=1.991 gamma=0.00379 (loc 0.00380) beta0=0.0170 beta2=0.094 om/u=0.0653 betaVS=22.1
+m=0.0 rot=+0e+00 lam=1.0 G2/G2c=3.0 | Gc2=9.237 gamma=0.01328 (loc 0.01310) beta0=-0.0665 beta2=2.205 om/u=0.1486 betaVS=99.8
+m=0.3 rot=+0e+00 lam=0.5 G2/G2c=3.0 | Gc2=4.240 gamma=0.00413 (loc 0.00413) beta0=0.0359 beta2=0.599 om/u=0.1447 betaVS=28.6
+m=0.3 rot=+0e+00 lam=1.0 G2/G2c=3.0 | Gc2=13.690 gamma=0.01395 (loc 0.01376) beta0=0.2043 beta2=-1.210 om/u=0.2458 betaVS=-20.0
+m=0.0 rot=+2e-05 lam=0.5 G2/G2c=3.0 | Gc2=1.758 gamma=0.00341 (loc 0.00343) beta0=0.0170 beta2=0.092 om/u=0.0631 betaVS=23.0
+m=0.0 rot=-2e-05 lam=0.5 G2/G2c=3.0 | Gc2=2.223 gamma=0.00417 (loc 0.00417) beta0=0.0170 beta2=0.096 om/u=0.0674 betaVS=21.2

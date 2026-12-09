@@ -1,0 +1,1 @@
+A0=0.01 relax=0.6 dx=2: A1 max 7.224e-02 at Re=1299 end 7.224e-02 | A2 max 2.11e-02 | mean max 3.52e-02 | steps not converged 0 | outer its max 32 | 608s
