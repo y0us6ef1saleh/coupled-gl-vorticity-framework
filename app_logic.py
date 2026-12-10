@@ -102,3 +102,43 @@ def example_report(name):
         if os.path.isfile(c):
             return open(c).read()
     return None
+
+
+# ------------------------------------------------------------------------------------------------ turbine stage (meanline)
+def turbine_stage_run(p, u=None):
+    """p: dict as in tool/turbine_stage.py. Returns (result dict from turbine_stage.run, report text). Instant (no solver run)."""
+    import sys
+    tdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "boundary_layer_solver", "tool")
+    if tdir not in sys.path: sys.path.insert(0, tdir)
+    import turbine_stage as TS
+    q = dict(p)
+    if u is not None: q["u"] = u
+    cfg = {"name": "turbine stage (interface)", "turbine_stage": q}
+    res = TS.run(cfg)
+    return res, TS.report(cfg, res)
+
+def turbine_ui(st, plt, L):
+    st.markdown("One axial stage, perfect gas, velocity triangles (textbook meanline). Gives the **actual** blade-speed ratio u/c1, efficiency, power and pressure drops, and the **optimum** u/c1 and efficiency. "
+                "Not CFD; not coupled to the boundary-layer tool; phi, psi are inputs; no steam tables.")
+    a, b, c = st.columns(3)
+    with a:
+        T01 = st.number_input("T01 [K]", 300.0, 2000.0, 1100.0); p01 = st.number_input("p01 [kPa]", 100.0, 20000.0, 600.0) * 1e3
+        p3 = st.number_input("exit static p3 [kPa]", 10.0, 20000.0, 300.0) * 1e3; mdot = st.number_input("mass flow [kg/s]", 0.01, 1000.0, 5.0)
+    with b:
+        gamma = st.number_input("gamma", 1.05, 1.67, 1.333); cp = st.number_input("cp [J/kg/K]", 500.0, 5000.0, 1148.0)
+        alpha1 = st.number_input("nozzle angle alpha1 [deg from tangential]", 8.0, 80.0, 20.0); R = st.slider("reaction R", 0.0, 0.9, 0.5, 0.05)
+    with c:
+        phi = st.slider("nozzle coeff phi", 0.8, 1.0, 0.95, 0.01); psi = st.slider("rotor coeff psi", 0.7, 1.0, 0.90, 0.01)
+        rpm = st.number_input("rpm", 100.0, 100000.0, 12000.0); dm = st.number_input("mean diameter [m]", 0.05, 5.0, 0.5)
+    if p3 >= p01: st.error("p3 must be lower than p01"); return
+    p = dict(T01=T01, p01=p01, p3=p3, mdot=mdot, gamma=gamma, cp=cp, alpha1_deg=alpha1, R=R, phi=phi, psi=psi, beta2_deg=None, rpm=rpm, d_mean=dm)
+    res, rep = L.turbine_stage_run(p)
+    A, O = res["actual"], res["optimum_eta_ts"]
+    m = st.columns(4)
+    m[0].metric("actual u/c1", "%.3f" % A["nu"], "optimum %.3f" % O["nu"]); m[1].metric("eta_ts actual", "%.3f" % A["eta_ts"], "max %.3f" % O["eta_ts"])
+    m[2].metric("power actual [kW]", "%.1f" % (A["power"] / 1e3), "at optimum %.1f" % (O["power"] / 1e3)); m[3].metric("stage pressure drop [kPa]", "%.1f" % (A["dp_stage"] / 1e3), "nozzle %.1f / rotor %.1f" % (A["dp_nozzle"] / 1e3, A["dp_rotor"] / 1e3))
+    import numpy as np
+    nus = np.linspace(0.05, 1.3, 60); ev = [L.turbine_stage_run(p, u=n * A["c1"])[0]["actual"]["eta_ts"] for n in nus]
+    fig, ax = plt.subplots(figsize=(6, 3.2)); ax.plot(nus, ev, label="eta_ts"); ax.axvline(A["nu"], ls="--", c="k", label="actual"); ax.axvline(O["nu"], ls=":", c="r", label="optimum")
+    ax.set_xlabel("u/c1"); ax.set_ylabel("efficiency"); ax.grid(alpha=.3); ax.legend(); st.pyplot(fig)
+    st.code(rep, language="text")

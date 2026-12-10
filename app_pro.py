@@ -222,7 +222,7 @@ def page_validation():
 with st.sidebar:
     st.markdown("### WORKSPACE")
     st.caption("COUPLED FLOW PHYSICS")
-    page=st.radio("NAVIGATION",["Overview","2D GL–Vorticity","Wing / Boundary Layer","Turbine Blade","Verification"],label_visibility="collapsed")
+    page=st.radio("NAVIGATION",["Overview","2D GL–Vorticity","Wing / Boundary Layer","Turbine Blade","Turbine Stage","Verification"],label_visibility="collapsed")
     st.divider()
     st.markdown("**Numerical core**")
     st.caption("app_logic.py · paper_code · wingblade.py")
@@ -251,6 +251,8 @@ if page=="Overview":
 elif page=="2D GL–Vorticity": page_2d()
 elif page=="Wing / Boundary Layer": page_wing()
 elif page=="Turbine Blade": page_blade()
+elif page=="Turbine Stage":
+    st.subheader("Turbine stage – meanline performance"); L.turbine_ui(st, plt, L)
 else: page_validation()
 
 st.markdown('<div class="topline"></div>',unsafe_allow_html=True)

@@ -13,7 +13,7 @@ st.title("Coupled Ginzburg–Landau–vorticity framework")
 st.caption("إطار نموذج السعة–الدوامية: الصيغة المغلقة ثنائية الأبعاد، وأداة الانتقال للجناح والريشة · "
            "Code and paper: https://github.com/y0us6ef1saleh/coupled-gl-vorticity-framework")
 
-tab1, tab2, tab3 = st.tabs(["2D closed system (paper §2)", "Wing / blade transition tool", "What is verified"])
+tab1, tab2, tab3, tab4 = st.tabs(["2D closed system (paper §2)", "Wing / blade transition tool", "What is verified", "Turbine stage (meanline)"])
 
 # ---------------------------------------------------------------------------------------------------- tab 1
 with tab1:
@@ -122,3 +122,6 @@ with tab3:
 - The closure C2 was computed in 3D only for a Görtler vortex on a frozen Falkner–Skan profile.
 - No claim is made about regularity of the 3D Navier–Stokes equations.
 """)
+
+with tab4:
+    L.turbine_ui(st, plt, L)
