@@ -1,0 +1,18 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pytest
+      - name: turbine-stage meanline (analytic checks)
+        run: python boundary_layer_solver/tests/validate_turbine.py
+      - name: cascade potential flow (internal-consistency checks)
+        run: python boundary_layer_solver/tests/validate_cascade.py
+      - name: real IAPWS-IF97 steam (part B needs the iapws package installed above)
+        run: python boundary_layer_solver/tests/validate_steam.py
+      - name: headless Streamlit sessions
+        run: pytest -q tests/test_apps.py

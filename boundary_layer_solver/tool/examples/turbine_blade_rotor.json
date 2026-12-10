@@ -1,0 +1,3 @@
+{"name":"Rotor blade row from a stage (illustrative numbers)","type":"turbine_blade",
+ "turbine_stage":{"T01":1100.0,"p01":600000.0,"p3":300000.0,"mdot":5.0,"gamma":1.333,"cp":1148.0,"alpha1_deg":20.0,"R":0.5,"phi":0.95,"psi":0.90,"beta2_deg":null,"rpm":12000,"d_mean":0.5},
+ "blade":{"row":"rotor","chord":0.05,"mu":4.0e-5,"pitch_to_chord":0.6,"thickness":0.10,"Tu":0.01,"resolution":"fast"}}

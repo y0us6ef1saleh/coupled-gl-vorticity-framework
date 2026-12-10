@@ -8,8 +8,14 @@ from blsolver.bl import BL
 from blsolver import spatial,Grid
 import ncurve
 code=sys.argv[1];aoa=float(sys.argv[2]);Rec=float(sys.argv[3]);tag=sys.argv[4];NB=int(sys.argv[5]) if len(sys.argv)>5 else 80;nf=int(sys.argv[6]) if len(sys.argv)>6 else 10
+UEMODE=str(code).startswith('ue:')
 CPMODE=str(code).startswith('cp:')
-if CPMODE:
+if UEMODE:
+    # code = 'ue:<csv>' : surface-speed table (columns s_over_c, Ue_over_Uref; s = arc length from the stagnation point / chord) -> BL march + LST + N.
+    d=np.genfromtxt(str(code)[3:],delimiter=',',names=True);s=np.asarray(d['s_over_c'],float);Ue=np.asarray(d['Ue_over_Uref'],float)
+    X=Y=np.zeros(1);r=dict(gamma=float('nan'));XCS=None
+    spl=UnivariateSpline(s,Ue,s=len(s)*(2e-3)**2,k=4)
+elif CPMODE:
     # code = 'cp:<csv>[:arc]' : upper-surface Cp(x/c) table (airfoil Cp, normal-plane definition) -> Ue/Un = sqrt(1-Cp); arc: 'x' (s=x) or 'n0015' (s from NACA 0015 thickness, symmetric)
     parts=str(code)[3:].rsplit(':',1);csv_path=parts[0] if len(parts)==1 or parts[1] not in ('x','n0015') else parts[0];arc=parts[1] if len(parts)==2 and parts[1] in ('x','n0015') else 'x'
     d=np.genfromtxt(csv_path,delimiter=',',names=True);xc=d['x_over_c'];cp=d['Cp_upper']
@@ -31,7 +37,7 @@ else:
     spl=UnivariateSpline(s,Ue,s=len(s)*(2e-4)**2,k=4)
 sq=np.sqrt(Rec);Uef=lambda x:spl(x/sq);dUef=lambda x:spl.derivative()(x/sq)/sq
 mode=sys.argv[8] if len(sys.argv)>8 else 'direct';x0=0.004*sq;xend=0.97*sq
-print('panels:',len(X)-1 if not CPMODE else 'Cp table',' Ue max %.4f at s/c=%.3f'%(Ue.max(),s[Ue.argmax()]),' Cl-ish gamma %.4f'%r['gamma'],flush=True)
+print('panels:',len(X)-1 if not (CPMODE or UEMODE) else 'Cp/Ue table',' Ue max %.4f at s/c=%.3f'%(Ue.max(),s[Ue.argmax()]),' Cl-ish gamma %.4f'%r['gamma'],flush=True)
 t=time.time();bl=BL(sq,Uef,dUef,xend=xend,dx=float(sys.argv[9]) if len(sys.argv)>9 else 0.5,N=NB,x0=x0);print('BL march %.0fs'%(time.time()-t))
 D=bl.grid.D;tau=np.array([(D@u)[0] for u in bl.Us]);xs_bl=np.array(bl.xs);U_=np.array(bl.Us)
 # shape factor

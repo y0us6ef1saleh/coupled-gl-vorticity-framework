@@ -35,7 +35,9 @@ def _check(p, what, out):
         raise RuntimeError('%s FAILED (exit %d). Last lines of its log:\n%s' % (what, p.returncode, '\n'.join(out.strip().splitlines()[-8:])))
 def run_airfoil(cfg, outdir):
     a = cfg['airfoil']
-    if a.get('coords_file'):   # v44: relative paths are tried against the working directory, then against the folder of the case file
+    if a.get('ue_file'):       # surface-speed table (s/c, Ue/Uref), e.g. from tool/cascade.py
+        code = 'ue:' + (a['ue_file'] if os.path.isabs(a['ue_file']) else os.path.abspath(os.path.join(cfg.get('_case_dir', '.'), a['ue_file'])))
+    elif a.get('coords_file'):   # v44: relative paths are tried against the working directory, then against the folder of the case file
         cands = [a['coords_file']] if os.path.isabs(a['coords_file']) else [os.path.abspath(a['coords_file']), os.path.join(cfg.get('_case_dir', '.'), a['coords_file'])]
         found = [c for c in cands if os.path.isfile(c)]
         if not found: raise FileNotFoundError('coords_file not found; tried: ' + '; '.join(cands))
@@ -54,7 +56,7 @@ def run_airfoil(cfg, outdir):
     for mm in re.finditer(r'N=(\d+) reached at s/c = (\S+)', out):
         crossings[int(mm.group(1))] = mm.group(2)
     res['ts_N_crossings_s_over_c'] = crossings
-    sep = re.search(r'laminar separation \(tau<=0\) at s/c = (\S+)', out)
+    sep = re.search(r'laminar separation \(tau<=0\) at s/c = ([0-9.eE+-]+)', out)
     if sep: res['laminar_separation_s_over_c'] = float(sep.group(1)); res['warnings'].append("Laminar separation of the direct boundary-layer solver at s/c = %.3f: results downstream of it use the unvalidated plateau model and must NOT be used." % float(sep.group(1)))
     Nc = float(a.get('N_crit', 9))
     res['N_crit'] = Nc
@@ -216,6 +218,9 @@ def main():
         return
     cfg = json.load(open(A.case)); cfg['_case_dir'] = os.path.dirname(os.path.abspath(A.case)); out = A.out or os.path.join(os.getcwd(), 'wingblade_out'); os.makedirs(out, exist_ok=True)
     typ = cfg['type']
+    if typ == 'turbine_blade':
+        import turbine_blade as TB
+        print(TB.main_run(cfg, out, os.path.abspath(__file__))); return
     if typ == 'turbine_stage':
         import turbine_stage as TS
         res = TS.run(cfg); json.dump(res, open(os.path.join(out, 'result.json'), 'w'), indent=1, default=float)

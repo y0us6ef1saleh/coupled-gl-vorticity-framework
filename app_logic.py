@@ -146,22 +146,28 @@ def turbine_ui(st, plt, L):
     fig, ax = plt.subplots(figsize=(6, 3.2)); ax.plot(nus, ev, label="eta_ts"); ax.axvline(A["nu"], ls="--", c="k", label="actual"); ax.axvline(O["nu"], ls=":", c="r", label="optimum")
     ax.set_xlabel("u/c1"); ax.set_ylabel("efficiency"); ax.grid(alpha=.3); ax.legend(); st.pyplot(fig)
     st.code(rep, language="text")
-    # ---- coupling to the boundary-layer solver ------------------------------------------------------------
+    # ---- coupling to the boundary-layer solver (blade-row analysis from the cascade potential flow) --------------------------
     st.markdown("---")
-    st.markdown("**Rotor pressure-side boundary layer (Görtler check) from this operating point — runs the solver**")
-    st.caption("The stage supplies Uref = w1, w2/w1, the flow turning (-> concave radius), the density (-> Re_c). The Ue(s) shape, the circular-arc radius and zero frame rotation are assumptions; "
-               "the result is the validated parallel-flow Görtler *indicator*, not a transition prediction.")
-    cc1, cc2 = st.columns(2)
-    chord = cc1.number_input("rotor chord [m]", 0.005, 1.0, 0.05, format="%.3f")
-    mu = cc2.number_input("dynamic viscosity [Pa·s]", 1e-6, 1e-3, 4.0e-5 if fluid == "perfect_gas" else 2.4e-5, format="%.2e")
-    try:
-        case, der = L.stage_to_blade_case(A, chord, mu)
-        st.json({k: float("%.5g" % v) for k, v in der.items()})
-    except Exception as e:
-        st.warning(str(e)); return
-    import tempfile, time
-    if st.button("▶ Run solver on this rotor blade (several minutes)", type="primary"):
+    st.markdown("**Blade-row boundary-layer analysis from this operating point (runs the solver)**")
+    st.caption("Stage angles/speeds -> cascade potential flow on a blade (generated circular-arc blade, or your coordinates) -> Ue(s) and curvature on BOTH surfaces -> "
+               "pressure side: Görtler indicator; suction side: TS e^N with Mack's N_crit(Tu). Incompressible, laminar, not validated on turbine data; read the warnings in the report.")
+    q1, q2, q3 = st.columns(3)
+    row = q1.radio("Blade row", ["rotor", "nozzle"], horizontal=True)
+    chord = q1.number_input("chord [m]", 0.005, 1.0, 0.05, format="%.3f")
+    mu = q2.number_input("dynamic viscosity [Pa·s]", 1e-6, 1e-3, 4.0e-5 if fluid == "perfect_gas" else 2.4e-5, format="%.2e")
+    gap = q2.number_input("pitch/chord", 0.3, 1.5, 0.6, 0.05)
+    thick = q3.number_input("max thickness/chord", 0.04, 0.3, 0.10, 0.01)
+    tu = q3.number_input("free-stream turbulence Tu [%]", 0.05, 10.0, 1.0, 0.05) / 100.0
+    import tempfile, time, json as _json
+    upl = st.file_uploader("optional: your blade coordinates (Selig/Lednicer/x y pairs, chord-normalised) — then give the stagger", type=["dat", "txt", "csv"])
+    stag = st.number_input("stagger angle of your blade [deg from axial]", -80.0, 80.0, 0.0) if upl is not None else None
+    if st.button("▶ Run blade-row analysis (several minutes)", type="primary"):
         wd = tempfile.mkdtemp(prefix="stage_blade_")
+        bl = {"row": row, "chord": chord, "mu": mu, "pitch_to_chord": gap, "thickness": thick, "Tu": tu, "resolution": "fast"}
+        if upl is not None:
+            cf = os.path.join(wd, "blade.dat"); open(cf, "wb").write(upl.getvalue()); bl["coords_file"] = cf; bl["stagger_deg"] = stag
+        pp = {k: v for k, v in p.items() if k not in ("u",)}
+        case = {"name": "blade row from stage", "type": "turbine_blade", "turbine_stage": pp, "blade": bl}
         proc, out, log = L.start_run(case, wd); st.session_state["stage_blade_run"] = dict(proc=proc, out=out, log=log, t0=time.time())
     run = st.session_state.get("stage_blade_run")
     if run:
@@ -172,25 +178,6 @@ def turbine_ui(st, plt, L):
             st.error("solver failed (exit %d); last log lines:" % rc); st.code("\n".join(open(run["log"]).read().strip().splitlines()[-12:]), language="text")
         else:
             rs, rp = L.read_result(run["out"])
-            rows = [{"s/c": q.get("s"), "Ue/Uref": q.get("Ue"), "Re_theta": q.get("Re_theta"), "H": q.get("H"), "G_theta": q.get("G_theta")} for q in rs.get("stations", [])]
-            if rows: st.dataframe(rows, hide_index=True)
+            cs = rs.get("cascade", {})
+            if cs: st.json({k: (float("%.5g" % v) if isinstance(v, float) else v) for k, v in cs.items()})
             st.code(rp or "no report", language="text")
-
-
-def stage_to_blade_case(A, chord, mu, name="rotor pressure side from turbine stage"):
-    """Concave-wall (Goertler) case for the ROTOR pressure side derived from a meanline operating point A (dict from turbine_stage.stage).
-    Assumptions (all of them estimates, none measured from a blade geometry):
-      Uref = w1 (rotor inlet relative speed); Re_c = rho1*w1*chord/mu with rho1 the static density at nozzle exit;
-      Ue/Uref rises (or falls) smoothly from 1 to w2/w1 over one chord: Ue = 1+(r-1) tanh(s/0.3)/tanh(1/0.3);
-      concave radius from a circular-arc camber line turning the relative flow by dtheta = pi-beta1-beta2: R/c = 1/(2 sin(dtheta/2));
-      frame rotation set to 0 (the machine axis is not the spanwise axis assumed by the solver's rotation term)."""
-    b1, b2 = np.radians(A["beta1_deg"]), np.radians(A["beta2_deg"])
-    dth = abs(np.pi - b1 - b2)
-    if dth < 0.05: raise ValueError("relative flow is (almost) not turned: no concave surface to analyse")
-    r = A["w2"] / A["w1"]; Re_c = A["rho1"] * A["w1"] * chord / mu
-    Rc = 1.0 / (2.0 * np.sin(dth / 2.0))
-    wall = {"Re_c": float(Re_c), "Ue": "1+(%.6g)*np.tanh(s/0.3)/np.tanh(1/0.3)" % (r - 1.0), "R_over_c": float(Rc),
-            "rotation_Omega_c_over_Uref": 0.0, "s_start": 0.004, "s_end": 0.9, "wavelengths_over_c": [0.004, 0.008, 0.016, 0.032],
-            "station_stride": 40, "non_similar_march": False}
-    derived = {"Uref=w1 [m/s]": A["w1"], "w2/w1": r, "rho1 [kg/m3]": A["rho1"], "Re_c": Re_c, "turning [deg]": float(np.degrees(dth)), "R/c": float(Rc)}
-    return {"name": name, "type": "concave_wall", "concave_wall": wall}, derived
