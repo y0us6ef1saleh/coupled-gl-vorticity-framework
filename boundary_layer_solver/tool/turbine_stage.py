@@ -61,6 +61,11 @@ def stage(p, u=None, nu=None):
     if steam:
         S = _steam(); h2 = h01-work-ex; e = S(P=p3/1e6, h=h2/1e3)
         out.update(T_exit_static=e.T, quality_exit=e.x, h01=h01, h_exit_static=h2, T03=float(S(P=p3/1e6, h=(h01-work)/1e3).T))
+    # static state at the nozzle exit (= rotor inlet): needed for the Reynolds number of the blade boundary layer
+    if steam:
+        e1 = _steam()(P=p1/1e6, h=(h01-t['c1']**2/2)/1e3); out['T1'] = e1.T; out['rho1'] = e1.rho
+    else:
+        out['T1'] = T01-t['c1']**2/(2*cp); out['rho1'] = p1/(cp*(g-1)/g*out['T1'])
     for k in ('alpha1_deg',): out[k] = p[k]
     out['beta1_deg'] = math.degrees(t['beta1']); out['beta2_deg'] = math.degrees(t['beta2']); out['alpha2_deg'] = math.degrees(t['alpha2'])
     return out
