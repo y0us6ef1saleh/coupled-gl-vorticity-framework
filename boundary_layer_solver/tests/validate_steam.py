@@ -18,7 +18,7 @@ class Fake:   # perfect gas with the IAPWS97 call signature (MPa, K, kJ/kg, kJ/k
         if T is not None and s is None and h is None: s_ = cp*math.log(T/300.0)-Rg*math.log(P*1e6/1e5); h_ = cp*T
         elif s is not None: T = 300.0*math.exp((s*1e3+Rg*math.log(P*1e6/1e5))/cp); h_ = cp*T; s_ = s*1e3
         else: T = h*1e3/cp; h_ = h*1e3; s_ = cp*math.log(T/300.0)-Rg*math.log(P*1e6/1e5)
-        self.T, self.h, self.s, self.x = T, h_/1e3, s_/1e3, 1.0
+        self.T, self.h, self.s, self.x = T, h_/1e3, s_/1e3, 1.0; self.rho = P*1e6/(Rg*T)
 sys.modules['iapws'] = types.SimpleNamespace(IAPWS97=Fake)
 import turbine_stage as TS
 base = dict(T01=800.0, p01=1.0e6, p3=2.0e5, mdot=3.0, gamma=g, cp=cp, alpha1_deg=20.0, R=0.4, phi=0.95, psi=0.9)
