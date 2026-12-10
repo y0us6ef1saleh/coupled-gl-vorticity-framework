@@ -42,7 +42,7 @@ def _tri(u, c1, a1, R, dhs, psi, b2):
 
 def stage(p, u=None, nu=None):
     """p: dict(T01,p01,p3,mdot,gamma,cp,alpha1_deg,R,phi,psi,beta2_deg|None); give u (m/s) or nu=u/c1."""
-    g = p.get('gamma', 1.3); cp = p.get('cp', 2000.0); T01 = p['T01']   # gamma, cp are unused for steam; p01 = p['p01']; p3 = p['p3']; R = p.get('R', 0.0)
+    g = p.get('gamma', 1.3); cp = p.get('cp', 2000.0); T01 = p['T01']; p01 = p['p01']; p3 = p['p3']; R = p.get('R', 0.0)   # gamma, cp unused for steam
     phi = p.get('phi', 1.0); psi = p.get('psi', 1.0); a1 = math.radians(p['alpha1_deg'])
     b2 = None if p.get('beta2_deg') is None else math.radians(p['beta2_deg'])
     steam = p.get('fluid', 'perfect_gas') == 'steam'
