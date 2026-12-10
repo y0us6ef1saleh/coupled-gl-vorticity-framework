@@ -10,12 +10,14 @@ Case types
   "concave_wall" : attached boundary layer on a concave wall (e.g. turbine-blade pressure side) with PRESCRIBED Ue(s) and wall radius R(s),
                    optional frame rotation: Goertler number G_theta, neutral value, local spatial growth, integrated local N_G per spanwise wavelength.
                    (Stage 3 of RESULTS.md)
+  "turbine_stage": textbook meanline model of one axial stage (velocity triangles): actual and optimal blade-speed ratio u/c1, efficiency, specific work, power, static pressure drops.
+                   (tool/turbine_stage.py; independent of the boundary-layer solver)
 Every result carries explicit validity flags.  Read the WARNINGS block of the report: the tool does NOT predict transition from Goertler vortices;
 it gives the parallel-flow indicator that the package validated (Taylor-Couette, Rayleigh-Benard analogue, Smith 1955 within ~10% for A>=3).
 """
 import sys, os, json, subprocess, re, time, argparse
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 
 WARN_COMMON = [
@@ -213,7 +215,12 @@ def main():
             print('>>', t, flush=True); p = subprocess.run([sys.executable, os.path.join(ROOT, 'tests', t)], cwd=ROOT, capture_output=True, text=True, env=_env()); print(p.stdout[-600:] or p.stderr[-600:])
         return
     cfg = json.load(open(A.case)); cfg['_case_dir'] = os.path.dirname(os.path.abspath(A.case)); out = A.out or os.path.join(os.getcwd(), 'wingblade_out'); os.makedirs(out, exist_ok=True)
-    typ = cfg['type']; res = run_airfoil(cfg, out) if typ == 'airfoil' else run_concave_wall(cfg, out)
+    typ = cfg['type']
+    if typ == 'turbine_stage':
+        import turbine_stage as TS
+        res = TS.run(cfg); json.dump(res, open(os.path.join(out, 'result.json'), 'w'), indent=1, default=float)
+        txt = TS.report(cfg, res); open(os.path.join(out, 'report.txt'), 'w').write(txt); print(txt); return
+    res = run_airfoil(cfg, out) if typ == 'airfoil' else run_concave_wall(cfg, out)
     json.dump(res, open(os.path.join(out, 'result.json'), 'w'), indent=1, default=float)
     txt = format_report(cfg, res); open(os.path.join(out, 'report.txt'), 'w').write(txt); print(txt)
 

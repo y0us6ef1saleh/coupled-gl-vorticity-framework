@@ -39,3 +39,8 @@ Instead of "naca":"0012" give `"coords_file":"path.dat"` (path relative to the w
 
 ## Swept-wing crossflow: accuracy warning (ASU benchmark, RESULTS 38-41)
 Against the ASU NLF(2)-0415 experiment (45 deg sweep, alpha = -4 deg, UWT liner) the stationary-crossflow N is of the right order (11 with Re_n = Re_c cos^2(sweep), 18.8 with Re_n = Re_c; published 15) but the transition location at six Re_c is NOT reproduced (up to +50% with cos^2, -50% with Re_c). Treat the swept-wing crossflow N as an order-of-magnitude indicator, not as a transition predictor; it is very sensitive to the input pressure distribution (take Cp from a verified source and check the surface labels: upper and lower curves can cross).
+
+## Case type `turbine_stage` (meanline, added in RESULTS §51)
+`python tool/wingblade.py run tool/examples/turbine_stage.json` - one axial stage, perfect gas, velocity triangles. Inputs: T01, p01, p3 (static exit), mdot, gamma, cp, alpha1_deg (from the TANGENTIAL direction), R (reaction relative to the total-to-static isentropic drop), phi, psi, beta2_deg (default: beta1 if R=0, alpha1 if R>0), and either u or rpm+d_mean.
+Outputs: ACTUAL operating point (u/c1, efficiencies eta_ts and eta_tt, specific work, power, nozzle/rotor/stage pressure drops, angles) and the OPTIMUM blade-speed ratio for eta_ts (equal to max work at fixed pressure ratio) and for eta_tt, plus a u/c1 sweep.
+Not coupled to the boundary-layer solver; phi, psi are inputs; no steam tables, no leakage/disc/tip losses. Tests: tests/validate_turbine.py.

@@ -1,0 +1,18 @@
+=== Single axial stage, air-like gas (illustrative numbers) ===
+
+ACTUAL operating point: u=314.2 m/s  u/c1=0.738 (u/c1s=0.701)  c1=425.7  w1=169.0  w2=431.0  c2=173.2 m/s  alpha1=20.0 beta1=59.5 beta2=20.0 alpha2=121.6 deg
+    specific work 154.2 kJ/kg  power 771.047 kW  eta_ts 0.7681  eta_tt 0.8300  exit KE/dh_s 0.075
+    pressures: p01-p1 (nozzle) 1.693e+05  p1-p3 (rotor) 1.307e+05  p01-p3 (stage) 3e+05 Pa   pressure ratio 2.000   T03 965.7 K
+OPTIMUM for eta_ts (= max specific work): u=398.8 m/s  u/c1=0.937 (u/c1s=0.890)  c1=425.7  w1=145.6  w2=424.0  c2=145.0 m/s  alpha1=20.0 beta1=89.5 beta2=20.0 alpha2=89.9 deg
+    specific work 159.4 kJ/kg  power 796.930 kW  eta_ts 0.7938  eta_tt 0.8377  exit KE/dh_s 0.052
+    pressures: p01-p1 (nozzle) 1.693e+05  p1-p3 (rotor) 1.307e+05  p01-p3 (stage) 3e+05 Pa   pressure ratio 2.000   T03 961.2 K
+OPTIMUM for eta_tt: u=399.3 m/s  u/c1=0.938 (u/c1s=0.891)  c1=425.7  w1=145.6  w2=424.0  c2=145.0 m/s  alpha1=20.0 beta1=89.7 beta2=20.0 alpha2=89.7 deg
+    specific work 159.4 kJ/kg  power 796.929 kW  eta_ts 0.7938  eta_tt 0.8377  exit KE/dh_s 0.052
+    pressures: p01-p1 (nozzle) 1.693e+05  p1-p3 (rotor) 1.307e+05  p01-p3 (stage) 3e+05 Pa   pressure ratio 2.000   T03 961.2 K
+Sweep u/c1: 0.10:0.182  0.20:0.337  0.30:0.466  0.40:0.571  0.50:0.653  0.60:0.714  0.70:0.756  0.80:0.782  0.90:0.793  1.00:0.792  1.10:0.780  1.20:0.759
+
+WARNINGS:
+  - Perfect gas, constant mean radius, one stage, no leakage/tip-clearance/disc-friction/incidence losses beyond phi and psi: efficiencies are diagram (blading) efficiencies.
+  - For steam, supply cp and gamma as effective values over the expansion or the isentropic enthalpy drop will be off; no steam tables are used.
+  - phi and psi are inputs, not predictions (typical 0.92-0.98); this model is not coupled to the boundary-layer solver.
+  - The optimum depends on the chosen eta definition: eta_ts counts exit kinetic energy as lost, eta_tt recovers it.
