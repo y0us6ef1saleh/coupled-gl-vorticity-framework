@@ -120,6 +120,7 @@ def turbine_stage_run(p, u=None):
 def turbine_ui(st, plt, L):
     st.markdown("One axial stage, perfect gas, velocity triangles (textbook meanline). Gives the **actual** blade-speed ratio u/c1, efficiency, power and pressure drops, and the **optimum** u/c1 and efficiency. "
                 "Not CFD; not coupled to the boundary-layer tool; phi, psi are inputs; no steam tables.")
+    fluid = st.radio("Working fluid", ["perfect_gas", "steam"], horizontal=True, format_func=lambda x: "Perfect gas (constant cp, gamma)" if x == "perfect_gas" else "Steam (IAPWS-IF97, needs `iapws`)")
     a, b, c = st.columns(3)
     with a:
         T01 = st.number_input("T01 [K]", 300.0, 2000.0, 1100.0); p01 = st.number_input("p01 [kPa]", 100.0, 20000.0, 600.0) * 1e3
@@ -131,8 +132,11 @@ def turbine_ui(st, plt, L):
         phi = st.slider("nozzle coeff phi", 0.8, 1.0, 0.95, 0.01); psi = st.slider("rotor coeff psi", 0.7, 1.0, 0.90, 0.01)
         rpm = st.number_input("rpm", 100.0, 100000.0, 12000.0); dm = st.number_input("mean diameter [m]", 0.05, 5.0, 0.5)
     if p3 >= p01: st.error("p3 must be lower than p01"); return
-    p = dict(T01=T01, p01=p01, p3=p3, mdot=mdot, gamma=gamma, cp=cp, alpha1_deg=alpha1, R=R, phi=phi, psi=psi, beta2_deg=None, rpm=rpm, d_mean=dm)
-    res, rep = L.turbine_stage_run(p)
+    p = dict(T01=T01, p01=p01, p3=p3, mdot=mdot, gamma=gamma, cp=cp, alpha1_deg=alpha1, R=R, phi=phi, psi=psi, beta2_deg=None, rpm=rpm, d_mean=dm, fluid=fluid)
+    try:
+        res, rep = L.turbine_stage_run(p)
+    except Exception as e:
+        st.error("Could not compute: %s" % e); return
     A, O = res["actual"], res["optimum_eta_ts"]
     m = st.columns(4)
     m[0].metric("actual u/c1", "%.3f" % A["nu"], "optimum %.3f" % O["nu"]); m[1].metric("eta_ts actual", "%.3f" % A["eta_ts"], "max %.3f" % O["eta_ts"])
