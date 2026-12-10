@@ -166,7 +166,9 @@ def nonlinear_remainder(sol, dU, V, E, pert=((1, 1), (1, 3), (1, 5)), harmonics=
     setx(Vn, En, h)
     d1 = _rhs_chain(sol, dU, Vn, En, [(1, 1)])[(1, 1)][0]; v = Vn[(1, 1)]
     g1 = (sol.w@(np.conj(v)*d1))/(sol.w@abs(v)**2)
-    return {'lamfull': lam.real, 'g1': g1.real, 'nu_nl': g1.real-lam.real, 'omega': lam.imag}
+    # same quantity measured at the point y* (the measure used for the 'actual' growth rate of the runs)
+    g1p = (sol.grid.interp(d1, ys)/sol.grid.interp(v, ys)).real
+    return {'lamfull': lam.real, 'g1': g1.real, 'nu_nl': g1.real-lam.real, 'omega': lam.imag, 'g1_point': g1p}
 
 def chain_eigsystem(sol, dU, streaks, pert, target_im, crange_tol=0.02):
     """Eigenvalue, right eigenvector x (normalised so that v11(y*) = 1, complex) and left eigenvector psi (psi @ x = 1)

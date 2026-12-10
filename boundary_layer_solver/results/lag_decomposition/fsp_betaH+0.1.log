@@ -1,0 +1,12 @@
+   exact split of g_inst +1.290e-03: lam +1.052e-03 + linear shape lag (glin-lam) +2.759e-04 + direct nonlinear at actual shape -3.793e-05 | direct nonlinear at eigenshape nu_pt -4.025e-05 | finite-difference error (act_pt-g_inst) +1.3e-06
+t=200 dfull -1.026e-05 | nu_nl(L2) -3.965e-05 nu_nl(pt) -4.025e-05 | lag_pt +2.782e-04 = shape lag(L2) +2.665e-04 + measure +1.175e-05 | act_pt +1.292e-03 act_L2 +1.279e-03
+   exact split of g_inst +9.569e-04: lam +1.102e-03 + linear shape lag (glin-lam) -5.084e-05 + direct nonlinear at actual shape -9.442e-05 | direct nonlinear at eigenshape nu_pt -6.609e-05 | finite-difference error (act_pt-g_inst) -4.3e-06
+t=360 dfull +3.963e-05 | nu_nl(L2) -6.241e-05 nu_nl(pt) -6.609e-05 | lag_pt -7.917e-05 = shape lag(L2) -9.922e-05 + measure +2.005e-05 | act_pt +9.527e-04 act_L2 +9.406e-04
+   exact split of g_inst +3.212e-04: lam +1.248e-03 + linear shape lag (glin-lam) -6.885e-04 + direct nonlinear at actual shape -2.384e-04 | direct nonlinear at eigenshape nu_pt -6.849e-05 | finite-difference error (act_pt-g_inst) -1.4e-05
+t=440 dfull +1.855e-04 | nu_nl(L2) -5.698e-05 nu_nl(pt) -6.849e-05 | lag_pt -8.584e-04 = shape lag(L2) -8.989e-04 + measure +4.058e-05 | act_pt +3.068e-04 act_L2 +2.921e-04
+   exact split of g_inst -4.579e-04: lam +1.256e-03 + linear shape lag (glin-lam) -1.303e-03 + direct nonlinear at actual shape -4.109e-04 | direct nonlinear at eigenshape nu_pt -1.577e-04 | finite-difference error (act_pt-g_inst) -3.4e-05
+t=480 dfull +1.938e-04 | nu_nl(L2) -1.487e-04 nu_nl(pt) -1.577e-04 | lag_pt -1.557e-03 = shape lag(L2) -1.610e-03 + measure +5.315e-05 | act_pt -4.917e-04 act_L2 -5.021e-04
+   exact split of g_inst -2.153e-03: lam +1.088e-03 + linear shape lag (glin-lam) -2.506e-03 + direct nonlinear at actual shape -7.347e-04 | direct nonlinear at eigenshape nu_pt -1.856e-04 | finite-difference error (act_pt-g_inst) -1.3e-04
+t=520 dfull +2.513e-05 | nu_nl(L2) -1.852e-04 nu_nl(pt) -1.856e-04 | lag_pt -3.055e-03 = shape lag(L2) -3.125e-03 + measure +6.968e-05 | act_pt -2.282e-03 act_L2 -2.223e-03
+   exact split of g_inst -7.535e-03: lam +1.872e-03 + linear shape lag (glin-lam) -7.868e-03 + direct nonlinear at actual shape -1.540e-03 | direct nonlinear at eigenshape nu_pt -1.594e-04 | finite-difference error (act_pt-g_inst) -6.1e-04
+t=560 dfull +8.095e-04 | nu_nl(L2) -1.606e-04 nu_nl(pt) -1.594e-04 | lag_pt -9.248e-03 = shape lag(L2) -8.853e-03 + measure -3.952e-04 | act_pt -8.150e-03 act_L2 -7.141e-03

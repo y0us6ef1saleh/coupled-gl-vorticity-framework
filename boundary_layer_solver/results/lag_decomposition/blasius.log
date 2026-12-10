@@ -1,0 +1,10 @@
+   exact split of g_inst +2.292e-03: lam +2.151e-03 + linear shape lag (glin-lam) +1.675e-04 + direct nonlinear at actual shape -2.672e-05 | direct nonlinear at eigenshape nu_pt -2.363e-05 | finite-difference error (act_pt-g_inst) -5.6e-07
+t=240 dfull -7.063e-05 | nu_nl(L2) -2.226e-05 nu_nl(pt) -2.363e-05 | lag_pt +1.644e-04 = shape lag(L2) +1.635e-04 + measure +8.788e-07 | act_pt +2.292e-03 act_L2 +2.293e-03
+   exact split of g_inst +1.566e-03: lam +1.871e-03 + linear shape lag (glin-lam) -2.470e-04 + direct nonlinear at actual shape -5.826e-05 | direct nonlinear at eigenshape nu_pt -8.076e-04 | finite-difference error (act_pt-g_inst) -2.2e-05
+t=420 dfull -3.509e-04 | nu_nl(L2) -7.605e-04 nu_nl(pt) -8.076e-04 | lag_pt +5.024e-04 = shape lag(L2) +4.658e-04 + measure +3.662e-05 | act_pt +1.543e-03 act_L2 +1.576e-03
+   exact split of g_inst -3.587e-04: lam +8.349e-04 + linear shape lag (glin-lam) -1.382e-03 + direct nonlinear at actual shape +1.885e-04 | direct nonlinear at eigenshape nu_pt -1.246e-03 | finite-difference error (act_pt-g_inst) -8.2e-05
+t=480 dfull -1.387e-03 | nu_nl(L2) -1.174e-03 nu_nl(pt) -1.246e-03 | lag_pt +5.282e-05 = shape lag(L2) -5.853e-05 + measure +1.113e-04 | act_pt -4.409e-04 act_L2 -3.977e-04
+   exact split of g_inst -3.911e-03: lam -6.094e-04 + linear shape lag (glin-lam) -4.325e-03 + direct nonlinear at actual shape +1.023e-03 | direct nonlinear at eigenshape nu_pt -9.835e-04 | finite-difference error (act_pt-g_inst) -1.5e-04
+t=520 dfull -2.831e-03 | nu_nl(L2) -9.357e-04 nu_nl(pt) -9.835e-04 | lag_pt -2.318e-03 = shape lag(L2) -2.428e-03 + measure +1.094e-04 | act_pt -4.058e-03 act_L2 -3.973e-03
+   exact split of g_inst -1.069e-02: lam -1.994e-03 + linear shape lag (glin-lam) -1.231e-02 + direct nonlinear at actual shape +3.616e-03 | direct nonlinear at eigenshape nu_pt -4.600e-04 | finite-difference error (act_pt-g_inst) +4.0e-05
+t=560 dfull -4.216e-03 | nu_nl(L2) -4.338e-04 nu_nl(pt) -4.600e-04 | lag_pt -8.233e-03 = shape lag(L2) -7.616e-03 + measure -6.172e-04 | act_pt -1.065e-02 act_L2 -1.004e-02
