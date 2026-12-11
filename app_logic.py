@@ -181,3 +181,26 @@ def turbine_ui(st, plt, L):
             cs = rs.get("cascade", {})
             if cs: st.json({k: (float("%.5g" % v) if isinstance(v, float) else v) for k, v in cs.items()})
             st.code(rp or "no report", language="text")
+
+
+def transition_summary(res, out):
+    """Display strings for the TS transition metrics: never 'nan'/'None'; non-numeric outcomes say WHY (max N reached, laminar separation)."""
+    def fmt(v):
+        try:
+            f = float(v)
+            return "%.4f" % f if np.isfinite(f) else None
+        except (TypeError, ValueError):
+            return None
+    env = envelope(out); mx = None
+    if env is not None:
+        e = np.asarray(env[1], float); e = e[np.isfinite(e)]
+        if e.size: mx = float(e.max())
+    sep = res.get("laminar_separation_s_over_c")
+    why = []
+    if mx is not None: why.append("max N reached %.2f" % mx)
+    if sep is not None and fmt(sep): why.append("laminar separation at s/c=%s: nothing beyond it is valid" % fmt(sep))
+    extra = " (" + "; ".join(why) + ")" if why else ""
+    out_ = {}
+    for k in ("transition_x_over_c_TS", "transition_s_over_c_TS"):
+        v = fmt(res.get(k)); out_[k] = v if v is not None else "not reached" + extra
+    return out_

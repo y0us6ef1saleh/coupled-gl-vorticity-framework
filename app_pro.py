@@ -76,8 +76,10 @@ def show_run(key):
         if rows: st.dataframe(rows,use_container_width=True,hide_index=True)
     else:
         a,b=st.columns(2)
-        a.metric("TS transition x/c",str(result.get("transition_x_over_c_TS","—")))
-        b.metric("TS transition s/c",str(result.get("transition_s_over_c_TS","—")))
+        _ts=L.transition_summary(result,run["out"])
+        a.metric("TS transition x/c",_ts["transition_x_over_c_TS"].split(" (")[0])
+        b.metric("TS transition s/c",_ts["transition_s_over_c_TS"].split(" (")[0])
+        if "(" in _ts["transition_x_over_c_TS"]: st.info("Transition "+_ts["transition_x_over_c_TS"])
         env=L.envelope(run["out"])
         if env is not None:
             fig,ax=plt.subplots(figsize=(10,3.8)); fig.patch.set_facecolor("#0b1220")

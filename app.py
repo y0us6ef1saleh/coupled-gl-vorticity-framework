@@ -102,8 +102,9 @@ with tab2:
             else:
                 res, rep = L.read_result(run["out"])
                 m1, m2 = st.columns(2)
-                m1.metric("transition x/c (TS, at N_crit)", str(res.get("transition_x_over_c_TS", "—")))
-                m2.metric("transition s/c (arc length)", str(res.get("transition_s_over_c_TS", "—")))
+                _ts = L.transition_summary(res, run["out"])
+                m1.metric("transition x/c (TS, at N_crit)", _ts["transition_x_over_c_TS"].split(" (")[0]); m2.metric("transition s/c (arc length)", _ts["transition_s_over_c_TS"].split(" (")[0])
+                if "(" in _ts["transition_x_over_c_TS"]: st.info("Transition " + _ts["transition_x_over_c_TS"])
                 env = L.envelope(run["out"])
                 if env is not None:
                     fig, ax = plt.subplots(figsize=(6, 3)); ax.plot(env[0], env[1]); ax.axhline(Ncrit, ls="--", c="k", lw=.8)
