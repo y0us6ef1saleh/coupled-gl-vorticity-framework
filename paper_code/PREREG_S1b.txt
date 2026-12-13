@@ -1,3 +1,7 @@
 S1b pre-registered 2026-12-13 (written before running): force-truncation test, 45 deg, Re=9500, a0=2e-4, reference m<=16, T=1000.
 Baseline (no truncation) must reproduce g3_v16r to <=1%. A truncation MK passes if, against the baseline, max errors are v11<=10% (while |v11|>=0.4 peak), v02<=5%, mean flow<=5%.
 Raw S1 data (force-level) had been seen before this test was written.
+
+S1b-2 pre-registered 2026-12-13 23:50 (before running): same rule (v11<=10% while |v11|>=0.4 peak, v02<=5%, mean flow<=5% vs untruncated baseline, T=1000, a0=2e-4).
+Cases: 30 deg Re=7756.7 reference m<=16 (compared to g3_a30_16), MK in {7,9,13}; 60 deg Re=13435 reference m<=13 (compared to g3_a60_13), MK in {5,7,9}.
+Hypothesis to test (stated beforehand, not assumed true): the sufficient MK scales as MK*beta ~ 6-7, i.e. ~13 at 30, ~9 at 45, ~7 at 60. Baselines must reproduce stored references to <=1%.
