@@ -155,10 +155,21 @@ def design_cascade(alpha_in, alpha_out, gap, thickness=0.10, n=240):
     def out(cam):
         X, Y = blade_coordinates(cam, thickness, n); r = cascade_flow(X, Y, gap, stagger, inlet_angle_deg=ai); return r['outlet_angle_deg']
     f = lambda cam: out(cam)-ao
-    lo, hi = 5.0, 170.0
-    flo, fhi = f(lo), f(hi)
-    if flo*fhi > 0: raise ValueError('cannot reach the outlet angle %.1f deg with a circular-arc blade (outlet %.1f..%.1f deg for camber %g..%g)' % (alpha_out, flo+ao, fhi+ao, lo, hi))
-    cam = brentq(f, lo, hi, xtol=1e-3)
+    # Scan the camber upwards and bracket the FIRST sign change.  (Old code evaluated only the two ends 5 and 170 deg: at very large camber the computed outlet
+    # angle wraps through +-90 deg (e.g. stagger -35: ... -78, -86, then +91 at 170), so both ends had the same sign and a reachable target such as an
+    # axial-inlet nozzle with a 70 deg exit was rejected as "cannot reach".)  A jump > 60 deg between neighbouring scan points is treated as that wrap and ends the scan.
+    cams = [5.0] + [c for c in np.arange(15.0, 171.0, 10.0)]; vals = []; lo = hi = None
+    for c in cams:
+        v = f(c)
+        if vals and abs(v-vals[-1][1]) > 60.0: break
+        vals.append((c, v))
+        if len(vals) > 1 and vals[-2][1]*v <= 0: lo, hi = vals[-2][0], c; break
+        if len(vals) == 1 and v == 0: lo, hi = c, c+1e-6; break
+    if lo is None:
+        rng = (vals[0][1]+ao, vals[-1][1]+ao)
+        raise ValueError('cannot reach the outlet angle %.1f deg with a circular-arc blade at pitch/chord %.2f (outlet angle runs %.1f..%.1f deg for camber %g..%g deg in the frame with inlet %.1f deg; the scan stops where the potential-flow angle wraps through +-90 deg). Try a smaller pitch/chord, or give your own blade coordinates.'
+                         % ((-ao if mirror else ao), gap, (-rng[0] if mirror else rng[0]), (-rng[1] if mirror else rng[1]), vals[0][0], vals[-1][0], alpha_in))
+    cam = brentq(f, lo, hi, xtol=1e-3) if hi > lo+1e-5 else lo
     X, Y = blade_coordinates(cam, thickness, n)
     if mirror: Y = -Y; X = X
     st = -stagger if mirror else stagger
